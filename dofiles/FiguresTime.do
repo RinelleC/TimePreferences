@@ -140,14 +140,14 @@ marginsplot using "$estimations/pv500margin", l1title("Rand", orientation(horizo
     ytitle("") ylabel(, angle(horizontal)) title("") ///
     xlabel("", format(%tdm)) xtitle("") ///
     plot1opts(lwidth(thick) lpattern(solid) lcolor(`exp_colour') mcolor(`exp_colour')) ci1opts(lcolor(`exp_colour')) ///
-    plot2opts(lwidth(thick) lpattern(dash)  lcolor(`qh_colour')  mcolor(`qh_colour'))  ci2opts(lcolor(`qh_colur'))   ///
-    plot3opts(lwidth(thick) lpattern(solid) lcolor(`hyp_colour') mcolor(`hyp_colour')) ci3opts(lcolor(`hyp_colur'))  ///
-    plot4opts(lwidth(thick) lpattern(dash)  lcolor(`wei_colour') mcolor(`wei_colour')) ci4opts(lcolor(`wei_colur'))  ///
+    plot2opts(lwidth(thick) lpattern(dash)  lcolor(`qh_colour')  mcolor(`qh_colour'))  ci2opts(lcolor(`qh_colour'))   ///
+    plot3opts(lwidth(thick) lpattern(solid) lcolor(`hyp_colour') mcolor(`hyp_colour')) ci3opts(lcolor(`hyp_colour'))  ///
+    plot4opts(lwidth(thick) lpattern(dash)  lcolor(`wei_colour') mcolor(`wei_colour')) ci4opts(lcolor(`wei_colour'))  ///
     legend(order(5 "Exponential" 6 "QH" 7 "Hyperbolic" 8 "Weibull") size(small) cols(1) ring(0) pos(5) nobox) ///
     saving("$timepref/presentvalue", replace)
 
 * Caption
-local caption ""The circles represent point estimates with 95% confidence intervals. The solid blue line shows time preferences under Exponential discounting, the dashed purple" "line QH discounting, the solid green line Hyperbolic discounting, and the dashed yellow line Weibull discounting. Daily national COVID-19 infection rate (blue)" "and death rate(red) in South Africa are indicated in the horizontal bars.""
+local caption ""The circles represent point estimates with 95% confidence intervals. The solid blue line shows time preferences under Exponential discounting, the dashed purple" "line QH discounting, the solid green line Hyperbolic discounting, and the dashed orange line Weibull discounting. Daily national COVID-19 infection rate (blue)" "and death rate(red) in South Africa are indicated in the horizontal bars.""
 
 * Combine the graphs and export
 gr combine "$timepref/presentvalue.gph" "$covid/c_sa_bar.gph" "$covid/d_sa_bar.gph", ///
@@ -174,7 +174,7 @@ local ymax = 510
 generate double ci_lb_plot = max(_ci_lb, 0)
 generate double ci_ub_plot = min(_ci_ub, `ymax')
 
-* Colors for each race group
+* Colours for each race group
 local c0 "cranberry*.7"
 local c1 "midblue*.7"
 local c2 "midgreen*.7"
