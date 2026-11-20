@@ -13,9 +13,7 @@ log using "$logfiles/Log_Time_3_Margins.txt", text replace
 
 * Delta Equation
 estimates restore m1hetero
-asdoc margins, over(wave) predict(equation(delta)) post ///
-	replace save($stata_tables/Discounting_Exponential) label dec(5) ///
-	title(Delta Estimates)
+margins, over(wave) predict(equation(delta)) post
 
 *----------------------------------------------*
 *  Table of PVs under Exponential Discounting  *
@@ -23,22 +21,16 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
 
 	* R300 in 14 days 
 	estimates restore m1hetero
-	asdoc margins, over(wave) expression(300*(1/((1+predict(equation(delta)))^(14/365)))) ///
-		append save($stata_tables/Discounting_Exponential) label dec(0) ///
-		title(PV for R300)
+	margins, over(wave) expression(300*(1/((1+predict(equation(delta)))^(14/365))))
 	
 	* R400 in 14 days 
 	estimates restore m1hetero
-	asdoc margins, over(wave) expression(400*(1/((1+predict(equation(delta)))^(14/365)))) ///
-		append save($stata_tables/Discounting_Exponential) label dec(0) ///
-		title(PV for R400)
+	margins, over(wave) expression(400*(1/((1+predict(equation(delta)))^(14/365))))
 
 	* R500 in 14 days 
 	estimates restore m1hetero
-	asdoc margins, over(wave) expression(500*(1/((1+predict(equation(delta)))^(14/365)))) ///
-		append save($stata_tables/Discounting_Exponential) label dec(0) ///
-		title(PV for R500 and 14 days) ///
-		saving($estimations/pv_E_500_14days, replace) post
+	margins, over(wave) expression(500*(1/((1+predict(equation(delta)))^(14/365)))) post ///
+		saving($estimations/pv_E_500_14days, replace)
 
 					* Test for wave effects (R500 and 14 days)
 					foreach i in 1 2 3 4 5 6 {
@@ -52,9 +44,7 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
 
 	* 600 in 14 days 
 	estimates restore m1hetero
-	asdoc margins, over(wave) expression(600*(1/((1+predict(equation(delta)))^(14/365)))) ///
-		append save($stata_tables/Discounting_Exponential) label dec(0) ///
-		title(PV for R600)
+	margins, over(wave) expression(600*(1/((1+predict(equation(delta)))^(14/365))))
 
 *********************************************************************
 ***   				Quasi-Hyperbolic Discounting   				  ***
@@ -62,15 +52,11 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
     
 * Beta Equation 
 estimates restore m2hetero
-asdoc margins, over(wave) predict(equation(beta)) post ///
-	replace save($stata_tables/Discounting_QuasiHyperbolic) label dec(5) ///
-	title(Beta Estimates)
+margins, over(wave) predict(equation(beta)) post
 
 * Delta Equation
 estimates restore m2hetero
-asdoc margins, over(wave) predict(equation(delta)) post ///
-	append save($stata_tables/Discounting_QuasiHyperbolic) label dec(5) ///
-	title(Delta Estimates)
+margins, over(wave) predict(equation(delta)) post
 
 local beta "(predict(equation(beta)))"
 
@@ -80,22 +66,16 @@ local beta "(predict(equation(beta)))"
 
     * R300 in 14 days 
 	estimates restore m2hetero
-	asdoc margins, over(wave) expression(300*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post ///
-		append save($stata_tables/Discounting_QuasiHyperbolic) label dec(0) ///
-		title(PV for R300 and 14 days)
+	margins, over(wave) expression(300*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post
 		
 	* R400 in 14 days 
 	estimates restore m2hetero
-	asdoc margins, over(wave) expression(400*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post ///
-		append save($stata_tables/Discounting_QuasiHyperbolic) label dec(0) ///
-		title(PV for R400 and 14 days)
+	margins, over(wave) expression(400*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post
 
 	* R500 in 14 days 
 	estimates restore m2hetero
-	asdoc margins, over(wave) expression(500*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post ///
-		append save($stata_tables/Discounting_QuasiHyperbolic) label dec(0) ///
-		title(PV for R500 and 14 days) ///
-	    saving($estimations/pv_QH_500_14days, replace)
+	margins, over(wave) expression(500*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post ///
+		saving($estimations/pv_QH_500_14days, replace)
 
 						* Test for wave effects
 						foreach i in 1 2 3 4 5 6 {
@@ -109,9 +89,7 @@ local beta "(predict(equation(beta)))"
 
 	* 600 in 14 days 
 	estimates restore m2hetero
-	asdoc margins, over(wave) expression(600*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post ///
-		append save($stata_tables/Discounting_QuasiHyperbolic) label dec(0) ///
-		title(PV for R600 and 14 days)
+	margins, over(wave) expression(600*`beta'*(1/((1+predict(equation(delta)))^(14/365)))) post
 
 *********************************************************************
 ***     				Hyperbolic Discounting      			  ***
@@ -119,9 +97,7 @@ local beta "(predict(equation(beta)))"
     
 * Delta Equation
 estimates restore m3hetero
-asdoc margins, over(wave) predict(equation(delta)) post ///
-	replace save($stata_tables/Discounting_Hyperbolic) label dec(5) ///
-	title(Delta Estimates)
+margins, over(wave) predict(equation(delta)) post
 
 *---------------------------------------------*
 *  Table of PVs under Hyperbolic Discounting  *
@@ -129,22 +105,16 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
 
 	* R300 in 14 days 
 	estimates restore m3hetero
-	asdoc margins, over(wave) expression(300*(1/(1+predict(equation(delta))*(14/365)))) ///
-		append save($stata_tables/Discounting_Hyperbolic) label dec(0) ///
-		title(PV for R300)
+	margins, over(wave) expression(300*(1/(1+predict(equation(delta))*(14/365))))
 	
 	* R400 in 14 days 
 	estimates restore m3hetero
-	asdoc margins, over(wave) expression(400*(1/(1+predict(equation(delta))*(14/365)))) ///
-		append save($stata_tables/Discounting_Hyperbolic) label dec(0) ///
-		title(PV for R400)
+	margins, over(wave) expression(400*(1/(1+predict(equation(delta))*(14/365))))
 
 	* R500 in 14 days 
 	estimates restore m3hetero
-	asdoc margins, over(wave) expression(500*(1/(1+predict(equation(delta))*(14/365)))) ///
-		append save($stata_tables/Discounting_Hyperbolic) label dec(0) ///
-		title(PV for R500 and 14 days) ///
-		saving($estimations/pv_H_500_14days, replace) post
+	margins, over(wave) expression(500*(1/(1+predict(equation(delta))*(14/365)))) post ///
+		saving($estimations/pv_H_500_14days, replace)
 
 					* Test for wave effects (R500 and 14 days)
 					foreach i in 1 2 3 4 5 6 {
@@ -158,9 +128,7 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
 
 	* 600 in 14 days 
 	estimates restore m3hetero
-	asdoc margins, over(wave) expression(600*(1/(1+predict(equation(delta))*(14/365)))) ///
-		append save($stata_tables/Discounting_Hyperbolic) label dec(0) ///
-		title(PV for R600)
+	margins, over(wave) expression(600*(1/(1+predict(equation(delta))*(14/365))))
 
 *********************************************************************
 ***   					Weibull Discounting   					  ***
@@ -168,15 +136,11 @@ asdoc margins, over(wave) predict(equation(delta)) post ///
     
 * Beta Equation 
 estimates restore m4hetero
-asdoc margins, over(wave) predict(equation(beta)) post ///
-	replace save($stata_tables/Discounting_Weibull) label dec(5) ///
-	title(Beta Estimates)
+margins, over(wave) predict(equation(beta)) post
 
 * Delta Equation
 estimates restore m4hetero
-asdoc margins, over(wave) predict(equation(delta)) post ///
-	append save($stata_tables/Discounting_Weibull) label dec(5) ///
-	title(Delta Estimates)
+margins, over(wave) predict(equation(delta)) post
 
 *-----------------------------------------------*
 *  Table of Present Values under W Discounting  *
@@ -186,22 +150,16 @@ local beta "(predict(equation(beta)))"
 
     * R300 in 14 days 
 	estimates restore m4hetero
-	asdoc margins, over(wave) expression(300*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post ///
-		append save($stata_tables/Discounting_Weibull) label dec(0) ///
-		title(PV for R300 and 14 days)
+	margins, over(wave) expression(300*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post
 		
 	* R400 in 14 days 
 	estimates restore m4hetero
-	asdoc margins, over(wave) expression(400*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post ///
-		append save($stata_tables/Discounting_Weibull) label dec(0) ///
-		title(PV for R400 and 14 days)
+	margins, over(wave) expression(400*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post
 
 	* R500 in 14 days 
 	estimates restore m4hetero
-	asdoc margins, over(wave) expression(500*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post ///
-		append save($stata_tables/Discounting_Weibull) label dec(0) ///
-		title(PV for R500 and 14 days) ///
-	    saving($estimations/pv_W_500_14days, replace)
+	margins, over(wave) expression(500*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post ///
+		saving($estimations/pv_W_500_14days, replace)
 
 						* Test for wave effects
 						foreach i in 1 2 3 4 5 6 {
@@ -215,11 +173,9 @@ local beta "(predict(equation(beta)))"
 
 	* 600 in 14 days 
 	estimates restore m4hetero
-	asdoc margins, over(wave) expression(600*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post ///
-		append save($stata_tables/Discounting_Weibull) label dec(0) ///
-		title(PV for R600 and 14 days)
+	margins, over(wave) expression(600*exp(-predict(equation(delta))*((14/365)^(1/`beta')))) post
 
 *********************************************************************
 
-log close 
+cap log close 
 di as error "End of Margins do-file" 
