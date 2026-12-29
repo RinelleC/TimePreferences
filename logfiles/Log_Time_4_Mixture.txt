@@ -1,8 +1,8 @@
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_4_Mixture.txt
   log type:  text
- opened on:  12 Oct 2026, 14:20:34
+ opened on:  29 Dec 2026, 19:20:45
 
 . 
 . set more off
@@ -42,7 +42,8 @@
 
 . global weigh        "prelec2"
 
-. global riskvars     "prob1L prob2L prob3L prob1R prob2R prob3R prize1L prize2L prize3L prize1R prize2R prize3R uMax uMin"
+. global riskvars     "prob1L prob2L prob3L prob1R prob2R prob3R prize1L prize2L prize3L 
+> prize1R prize2R prize3R uMax uMin"
 
 . 
 . * CHECK (b): risk indicator, SS amount, SS delay, LL amount, LL delay,
@@ -214,7 +215,8 @@ RDU + hyperbolic alone:  converged = 1, ll = -64526.059, N = 103360
 shared start values taken from single model H
 
 . di "start values: `r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' 0"
-start values: .3438206811855151 .487770652008413 .88885215282875 1.485663787976659 1.036136649784479 .1424433599743345 6.371220768952748 0
+start values: .3438206811855151 .487770652008413 .88885215282875 1.485663787976659 1.0361
+> 36649784479 .1424433599743345 6.371220768952748 0
 
 . 
 . *-------------------------------------------------------------------*
@@ -300,6 +302,134 @@ converged = 1
 . local llM = e(ll)
 
 . 
+. /* Multi-start search. The mixture likelihood has (at least) two local maxima.
+>    In both, the data split into a patient majority (~70%) and an impatient
+>    minority (~30%); what differs is WHICH functional form is attached to which
+>    group:
+>      mode A: patient = exponential (deltaE ~ 0.7),  impatient = hyperbolic (k ~ 4.9)
+>      mode B: patient = hyperbolic  (k ~ 0.6),       impatient = exponential (deltaE ~ 8
+> 7)
+>    Over 7-98 day delays the two forms give similar discount factors for each
+>    group, so the two modes are close in fit, and which one -ml- reaches depends
+>    on the starting values. The default start lands on mode A, but mode B has a
+>    higher log likelihood. So: try several starts and KEEP THE BEST converged
+>    fit (same N) as mEH. Everything below (checks, table, wave and heterogeneous
+>    models) then uses that fit.
+>         alt1  the two discount rates swapped
+>         alt2  start mostly hyperbolic
+>         alt3  start mostly exponential
+>         alt4  the two discount rates pulled apart
+>         alt5  start near mode B directly (fast exponential, slow hyperbolic) */
+. local dElow  = `dE'/2
+
+. local dHhigh = `dH'*2
+
+. local dEbig  = `dE'*50
+
+. local dHlow  = `dH'/2
+
+. local alt1 "`r0' `phi0' `eta0' `dH' `dE' `noiseRA0' `noiseDR0' 0"
+
+. local alt2 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' 1.5"
+
+. local alt3 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' -1.5"
+
+. local alt4 "`r0' `phi0' `eta0' `dElow' `dHhigh' `noiseRA0' `noiseDR0' 0"
+
+. local alt5 "`r0' `phi0' `eta0' `dEbig' `dHlow' `noiseRA0' `noiseDR0' 1"
+
+. 
+. local bestll  = `llM'
+
+. local bestsrc "default start"
+
+. forvalues a = 1/5 {
+  2.     capture {
+  3.         ml model lf ml_rdu_discount_mixed (r: choice $riskvars $timevars =) (phi:) /
+> //
+>             (eta:) (deltaE:) (deltaH:) (noiseRA:) (noiseDR:) (kappa:),             ///
+>             cluster(id) technique($maxtech)
+  4.         ml init `alt`a'', copy
+  5.         ml maximize, difficult nolog iterate(300)
+  6.     }
+  7.     if _rc {
+  8.         di as error "alt`a' (`alt`a''): failed, rc = " _rc
+  9.     }
+ 10.     else {
+ 11.         di "alt`a': ll = " %14.6f e(ll) ", converged = " e(converged) ", N = " e(N) 
+>   ///
+>            ", deltaE = " %7.4f [deltaE]_b[_cons] ", deltaH = " %7.4f [deltaH]_b[_cons] 
+> ///
+>            ", kappa = " %7.4f [kappa]_b[_cons]
+ 12.         if e(converged) == 1 & e(N) == `NE' & e(ll) > `bestll' + 0.001 {
+ 13.             estimates store mEH, title(Exponential/Hyperbolic mixture)
+ 14.             local bestll  = e(ll)
+ 15.             local bestsrc "alt`a'"
+ 16.         }
+ 17.     }
+ 18. }
+alt1: ll =  -64205.990740, converged = 1, N = 103360, deltaE =  0.7254, deltaH =  4.9158,
+>  kappa = -0.8281
+alt2 (.3438206811855151 .487770652008413 .88885215282875 1.485663787976659 1.036136649784
+> 479 .1424433599743345 6.371220768952748 1.5): failed, rc = 430
+alt3: ll =  -64177.410515, converged = 1, N = 103360, deltaE = 86.9118, deltaH =  0.6062,
+>  kappa =  0.8918
+alt4: ll =  -64205.990740, converged = 1, N = 103360, deltaE =  0.7254, deltaH =  4.9158,
+>  kappa = -0.8281
+alt5: ll =  -64177.410515, converged = 1, N = 103360, deltaE = 86.9159, deltaH =  0.6062,
+>  kappa =  0.8918
+
+. 
+. * Go back to the best fit found and report it in full
+. estimates restore mEH
+(results mEH are active now)
+
+. local llM = e(ll)
+
+. di as error "Mixture reported below comes from: `bestsrc' (ll = " %14.3f `llM' ")"
+Mixture reported below comes from: alt3 (ll =     -64177.411)
+
+. estimates replay mEH
+
+-----------------------------------------------------------------------------------------
+Model mEH (Exponential/Hyperbolic mixture)
+-----------------------------------------------------------------------------------------
+
+                                                       Number of obs = 103,360
+                                                       Wald chi2(0)  =       .
+Log pseudolikelihood = -64177.411                      Prob > chi2   =       .
+
+                                   (Std. err. adjusted for 544 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+             | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+r            |
+       _cons |   .3489634   .0179384    19.45   0.000     .3138047    .3841221
+-------------+----------------------------------------------------------------
+phi          |
+       _cons |   .4887906   .0143619    34.03   0.000     .4606419    .5169394
+-------------+----------------------------------------------------------------
+eta          |
+       _cons |   .8855553   .0173285    51.10   0.000     .8515921    .9195185
+-------------+----------------------------------------------------------------
+deltaE       |
+       _cons |   86.91175   24.98533     3.48   0.001      37.9414    135.8821
+-------------+----------------------------------------------------------------
+deltaH       |
+       _cons |   .6061661   .0314916    19.25   0.000     .5444438    .6678885
+-------------+----------------------------------------------------------------
+noiseRA      |
+       _cons |   .1423956   .0035252    40.39   0.000     .1354863    .1493049
+-------------+----------------------------------------------------------------
+noiseDR      |
+       _cons |   3.765563   .4066992     9.26   0.000     2.968448    4.562679
+-------------+----------------------------------------------------------------
+kappa        |
+       _cons |   .8918446   .0854833    10.43   0.000     .7243004    1.059389
+------------------------------------------------------------------------------
+
+. 
 . * Share of time choices made by each rule. Only meaningful as written when
 . * there are no covariates on kappa.
 . nlcom (probExp: invlogit(-[kappa]_b[_cons])) (probHyp: invlogit([kappa]_b[_cons]))
@@ -310,8 +440,8 @@ converged = 1
 ------------------------------------------------------------------------------
              | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
-     probExp |   .6959541   .0179092    38.86   0.000     .6608526    .7310556
-     probHyp |   .3040459   .0179092    16.98   0.000     .2689444    .3391474
+     probExp |   .2907293   .0176272    16.49   0.000     .2561807    .3252779
+     probHyp |   .7092707   .0176272    40.24   0.000     .6747221    .7438193
 ------------------------------------------------------------------------------
 
 . 
@@ -337,7 +467,8 @@ converged = 1
 >       RDU part has stopped using the probabilities, as in the risk chapter. */
 . foreach p in phi eta deltaE deltaH noiseRA noiseDR {
   2.     if [`p']_b[_cons] <= 0 {
-  3.         di as error "`p' = " [`p']_b[_cons] " is not positive: estimate is not meaningful"
+  3.         di as error "`p' = " [`p']_b[_cons] " is not positive: estimate is not meani
+> ngful"
   4.     }
   5. }
 
@@ -352,7 +483,8 @@ converged = 1
 . local pE = invlogit(-[kappa]_b[_cons])
 
 . if `pE' < 0.02 | `pE' > 0.98 {
-.     di as error "share of exponential choices = " %6.4f `pE' ": the mixture is close to a single rule"
+.     di as error "share of exponential choices = " %6.4f `pE' ": the mixture is close to
+>  a single rule"
 . }
 
 . 
@@ -366,57 +498,17 @@ converged = 1
 Discount factors implied by each rule at the horizons in the data:
 
 . foreach d in `r(min)' `r(p50)' `r(max)' {
-  2.     di "  LL delay " %6.0f `d' " days:  exponential " %6.4f (1/((1 + [deltaE]_b[_cons])^(`d'/365))) ///
+  2.     di "  LL delay " %6.0f `d' " days:  exponential " %6.4f (1/((1 + [deltaE]_b[_con
+> s])^(`d'/365))) ///
 >        "   hyperbolic " %6.4f (1/(1 + [deltaH]_b[_cons]*`d'/365))
   3. }
-  LL delay      7 days:  exponential 0.9896   hyperbolic 0.9138
-  LL delay     42 days:  exponential 0.9392   hyperbolic 0.6387
-  LL delay     98 days:  exponential 0.8638   hyperbolic 0.4311
+  LL delay      7 days:  exponential 0.9177   hyperbolic 0.9885
+  LL delay     42 days:  exponential 0.5974   hyperbolic 0.9348
+  LL delay     98 days:  exponential 0.3006   hyperbolic 0.8600
 
 . 
-. /* 5. Try other starting values. All the sensible ones should land on the same
->       log likelihood and the same deltas. If one lands somewhere better, check
->       its e(converged) and e(N) before believing it.
->         alt1  the two discount rates swapped
->         alt2  start mostly hyperbolic
->         alt3  start mostly exponential
->         alt4  the two discount rates pulled apart */
-. local dElow  = `dE'/2
-
-. local dHhigh = `dH'*2
-
-. local alt1 "`r0' `phi0' `eta0' `dH' `dE' `noiseRA0' `noiseDR0' 0"
-
-. local alt2 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' 1.5"
-
-. local alt3 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' -1.5"
-
-. local alt4 "`r0' `phi0' `eta0' `dElow' `dHhigh' `noiseRA0' `noiseDR0' 0"
-
-. 
-. forvalues a = 1/4 {
-  2.     capture {
-  3.         ml model lf ml_rdu_discount_mixed (r: choice $riskvars $timevars =) (phi:) ///
->             (eta:) (deltaE:) (deltaH:) (noiseRA:) (noiseDR:) (kappa:),             ///
->             cluster(id) technique($maxtech)
-  4.         ml init `alt`a'', copy
-  5.         ml maximize, difficult nolog iterate(150)
-  6.     }
-  7.     if _rc di as error "alt`a' (`alt`a''): failed, rc = " _rc
-  8.     else    di "alt`a': ll = " %14.6f e(ll) ", converged = " e(converged)          ///
->                ", deltaE = " %7.4f [deltaE]_b[_cons] ", deltaH = " %7.4f [deltaH]_b[_cons] ///
->                ", kappa = " %7.4f [kappa]_b[_cons]
-  9. }
-alt1: ll =  -64205.990740, converged = 1, deltaE =  0.7254, deltaH =  4.9158, kappa = -0.8281
-alt2 (.3438206811855151 .487770652008413 .88885215282875 1.485663787976659 1.036136649784479 .1424433599743345 6.371220768952748 1.5): failed, rc = 430
-alt3: ll =  -64177.410515, converged = 1, deltaE = 86.9118, deltaH =  0.6062, kappa =  0.8918
-alt4: ll =  -64205.990740, converged = 1, deltaE =  0.7254, deltaH =  4.9158, kappa = -0.8281
-
-. 
-. * The loop leaves the last alternative fit active, so go back to the mixture.
-. estimates restore mEH
-(results mEH are active now)
-
+. /* 5. (Multi-start search moved up, directly after the mixture is fitted, so
+>       that the fit reported below is the best one found. See there.) */
 . 
 . *-------------------------------------------------------------------*
 . *   Table                                                           *
@@ -459,13 +551,15 @@ RDU + exponential alone: ll =   -64573.604
 RDU + hyperbolic alone:  ll =   -64526.059
 
 . di "Mixture:                 ll = " %12.3f `llM'
-Mixture:                 ll =   -64205.991
+Mixture:                 ll =   -64177.411
 
-. di "2 x (mixture - exponential) = " %9.1f 2*(`llM' - `llE') "   (no chi-squared p-value)"
-2 x (mixture - exponential) =     735.2   (no chi-squared p-value)
+. di "2 x (mixture - exponential) = " %9.1f 2*(`llM' - `llE') "   (no chi-squared p-value
+> )"
+2 x (mixture - exponential) =     792.4   (no chi-squared p-value)
 
-. di "2 x (mixture - hyperbolic)  = " %9.1f 2*(`llM' - `llH') "   (no chi-squared p-value)"
-2 x (mixture - hyperbolic)  =     640.1   (no chi-squared p-value)
+. di "2 x (mixture - hyperbolic)  = " %9.1f 2*(`llM' - `llH') "   (no chi-squared p-value
+> )"
+2 x (mixture - hyperbolic)  =     697.3   (no chi-squared p-value)
 
 . 
 . 
@@ -488,8 +582,8 @@ Mixture:                 ll =   -64205.991
 
  ( 1)  [deltaE]_cons - [deltaH]_cons = 0
 
-           chi2(  1) =  163.92
-         Prob > chi2 =    0.0000
+           chi2(  1) =   11.95
+         Prob > chi2 =    0.0005
 
 . 
 . *-------------------------------------------------------------------*
@@ -509,6 +603,16 @@ Mixture:                 ll =   -64205.991
 . estimates restore mEH
 (results mEH are active now)
 
+. nlcom (rateE: ln(1 + [deltaE]_b[_cons]))
+
+       rateE: ln(1 + [deltaE]_b[_cons])
+
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       rateE |   4.476333   .2842092    15.75   0.000     3.919294    5.033373
+------------------------------------------------------------------------------
+
 . matrix b0 = e(b)
 
 . 
@@ -521,18 +625,18 @@ Mixture:                 ll =   -64205.991
 
 . ml maximize, difficult iterate(150)
 
-initial:       log pseudolikelihood = -64205.991
-rescale:       log pseudolikelihood = -64205.991
-rescale eq:    log pseudolikelihood = -64205.991
-Iteration 0:   log pseudolikelihood = -64205.991  
-Iteration 1:   log pseudolikelihood = -64119.809  
-Iteration 2:   log pseudolikelihood = -64100.398  
-Iteration 3:   log pseudolikelihood = -64100.143  
-Iteration 4:   log pseudolikelihood = -64100.142  
+initial:       log pseudolikelihood = -64177.411
+rescale:       log pseudolikelihood = -64177.411
+rescale eq:    log pseudolikelihood = -64177.411
+Iteration 0:   log pseudolikelihood = -64177.411  
+Iteration 1:   log pseudolikelihood =  -64095.27  
+Iteration 2:   log pseudolikelihood = -64073.145  
+Iteration 3:   log pseudolikelihood = -64072.687  
+Iteration 4:   log pseudolikelihood = -64072.681  
 
                                                        Number of obs = 103,360
                                                        Wald chi2(0)  =       .
-Log pseudolikelihood = -64100.142                      Prob > chi2   =       .
+Log pseudolikelihood = -64072.681                      Prob > chi2   =       .
 
                                    (Std. err. adjusted for 544 clusters in id)
 ------------------------------------------------------------------------------
@@ -540,35 +644,35 @@ Log pseudolikelihood = -64100.142                      Prob > chi2   =       .
              | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
 r            |
-       _cons |   .3566912   .0173563    20.55   0.000     .3226735    .3907089
+       _cons |   .3490887   .0179251    19.47   0.000     .3139561    .3842213
 -------------+----------------------------------------------------------------
 phi          |
-       _cons |    .490263   .0143672    34.12   0.000     .4621039    .5184222
+       _cons |   .4888153   .0143697    34.02   0.000     .4606512    .5169795
 -------------+----------------------------------------------------------------
 eta          |
-       _cons |   .8805657   .0171548    51.33   0.000     .8469429    .9141885
+       _cons |   .8854748   .0173164    51.13   0.000     .8515352    .9194143
 -------------+----------------------------------------------------------------
 deltaE       |
-       _cons |   .7256958   .0455895    15.92   0.000     .6363419    .8150496
+       _cons |   89.95801   26.76175     3.36   0.001     37.50594    142.4101
 -------------+----------------------------------------------------------------
 deltaH       |
-       _cons |      4.961   .3642398    13.62   0.000     4.247103    5.674896
+       _cons |   .6059556   .0319981    18.94   0.000     .5432405    .6686706
 -------------+----------------------------------------------------------------
 noiseRA      |
-       _cons |   .1423487   .0035222    40.41   0.000     .1354453     .149252
+       _cons |   .1423945    .003525    40.40   0.000     .1354857    .1493034
 -------------+----------------------------------------------------------------
 noiseDR      |
-       _cons |   3.622133   .3808485     9.51   0.000     2.875684    4.368583
+       _cons |   3.747492   .4047485     9.26   0.000     2.954199    4.540784
 -------------+----------------------------------------------------------------
 kappa        |
         wave |
-          2  |   -.096845   .3755268    -0.26   0.796    -.8328639     .639174
-          3  |   .2211636    .352651     0.63   0.531    -.4700197    .9123468
-          4  |  -.4525054    .395301    -1.14   0.252    -1.227281    .3222703
-          5  |   .1327907   .3721403     0.36   0.721    -.5965909    .8621722
-          6  |   .3343238   .3751538     0.89   0.373    -.4009642    1.069612
+          2  |   .0967394   .3768573     0.26   0.797    -.6418874    .8353662
+          3  |  -.2206728   .3531308    -0.62   0.532    -.9127964    .4714508
+          4  |   .4510021   .3983736     1.13   0.258    -.3297958      1.2318
+          5  |  -.1299778   .3728928    -0.35   0.727    -.8608343    .6008786
+          6  |  -.3363245    .374535    -0.90   0.369      -1.0704    .3977507
              |
-       _cons |  -.8511119   .2600424    -3.27   0.001    -1.360786   -.3414381
+       _cons |   .9150045   .2598312     3.52   0.000     .4057448    1.424264
 ------------------------------------------------------------------------------
 
 . di as error "converged = " e(converged)
@@ -587,8 +691,8 @@ converged = 1
  ( 4)  [kappa]5.wave = 0
  ( 5)  [kappa]6.wave = 0
 
-           chi2(  5) =    5.20
-         Prob > chi2 =    0.3924
+           chi2(  5) =    5.14
+         Prob > chi2 =    0.3995
 
 . 
 . * Share of time choices made by the exponential rule, by wave
@@ -611,12 +715,12 @@ Over:       wave
              |     Margin   std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
         wave |
-          1  |   .7008003   .0545255    12.85   0.000     .5939323    .8076683
-          2  |   .7207041   .0529441    13.61   0.000     .6169355    .8244727
-          3  |   .6524777    .050241    12.99   0.000     .5540072    .7509483
-          4  |   .7864431   .0464608    16.93   0.000     .6953816    .8775047
-          5  |   .6722372   .0572114    11.75   0.000      .560105    .7843695
-          6  |   .6263964   .0588114    10.65   0.000     .5111281    .7416647
+          1  |   .2859768    .053056     5.39   0.000      .181989    .3899647
+          2  |   .2666387   .0513836     5.19   0.000     .1659287    .3673487
+          3  |   .3330702   .0496147     6.71   0.000     .2358271    .4303132
+          4  |   .2032658   .0452426     4.49   0.000     .1145919    .2919397
+          5  |   .3132375   .0558713     5.61   0.000     .2037318    .4227433
+          6  |   .3592364   .0579076     6.20   0.000     .2457395    .4727333
 ------------------------------------------------------------------------------
 
 . 
@@ -635,78 +739,78 @@ Over:       wave
  ( 1)  1bn.wave - 2.wave = 0
 
            chi2(  1) =    0.07
-         Prob > chi2 =    0.7964
+         Prob > chi2 =    0.7974
 
  ( 1)  1bn.wave - 3.wave = 0
 
            chi2(  1) =    0.40
-         Prob > chi2 =    0.5279
+         Prob > chi2 =    0.5294
 
  ( 1)  1bn.wave - 4.wave = 0
 
-           chi2(  1) =    1.32
-         Prob > chi2 =    0.2507
+           chi2(  1) =    1.29
+         Prob > chi2 =    0.2557
 
  ( 1)  1bn.wave - 5.wave = 0
 
-           chi2(  1) =    0.13
-         Prob > chi2 =    0.7212
+           chi2(  1) =    0.12
+         Prob > chi2 =    0.7274
 
  ( 1)  1bn.wave - 6.wave = 0
 
-           chi2(  1) =    0.80
-         Prob > chi2 =    0.3711
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3677
 
  ( 1)  2.wave - 3.wave = 0
 
-           chi2(  1) =    0.84
-         Prob > chi2 =    0.3605
+           chi2(  1) =    0.83
+         Prob > chi2 =    0.3627
 
  ( 1)  2.wave - 4.wave = 0
 
-           chi2(  1) =    0.82
-         Prob > chi2 =    0.3661
+           chi2(  1) =    0.80
+         Prob > chi2 =    0.3719
 
  ( 1)  2.wave - 5.wave = 0
 
-           chi2(  1) =    0.38
-         Prob > chi2 =    0.5353
+           chi2(  1) =    0.37
+         Prob > chi2 =    0.5419
 
  ( 1)  2.wave - 6.wave = 0
 
-           chi2(  1) =    1.34
-         Prob > chi2 =    0.2467
+           chi2(  1) =    1.35
+         Prob > chi2 =    0.2446
 
  ( 1)  3.wave - 4.wave = 0
 
-           chi2(  1) =    3.51
-         Prob > chi2 =    0.0611
+           chi2(  1) =    3.44
+         Prob > chi2 =    0.0638
 
  ( 1)  3.wave - 5.wave = 0
 
-           chi2(  1) =    0.06
-         Prob > chi2 =    0.7995
+           chi2(  1) =    0.07
+         Prob > chi2 =    0.7945
 
  ( 1)  3.wave - 6.wave = 0
 
-           chi2(  1) =    0.10
-         Prob > chi2 =    0.7475
+           chi2(  1) =    0.11
+         Prob > chi2 =    0.7415
 
  ( 1)  4.wave - 5.wave = 0
 
-           chi2(  1) =    2.28
-         Prob > chi2 =    0.1313
+           chi2(  1) =    2.21
+         Prob > chi2 =    0.1369
 
  ( 1)  4.wave - 6.wave = 0
 
-           chi2(  1) =    4.16
-         Prob > chi2 =    0.0414
+           chi2(  1) =    4.13
+         Prob > chi2 =    0.0422
 waves 4 and 6 differ at 5%
 
  ( 1)  5.wave - 6.wave = 0
 
-           chi2(  1) =    0.29
-         Prob > chi2 =    0.5872
+           chi2(  1) =    0.31
+         Prob > chi2 =    0.5775
 
 . 
 . * -margins, post- has replaced the active estimates. Put the wave model back
@@ -715,13 +819,55 @@ waves 4 and 6 differ at 5%
 (results mEHwave are active now)
 
 . 
+. /* deltaE is an EFFECTIVE ANNUAL rate, so it looks enormous (about 90, i.e.
+>    9,000% a year) even though the longest delay in the data is 98 days. It is
+>    the compounded version of about 1.2% a day. Report it on scales that match
+>    the experiment. This only re-expresses the estimate, it does not change it.
+>     - rateE       continuously compounded annual rate, ln(1 + deltaE)
+>     - dailyE      effective daily rate
+>     - E7 to E98   discount factors of the exponential rule at 7, 42, 98 days
+>     - H7 to H98   discount factors of the hyperbolic rule at the same delays */
+. nlcom (rateE: ln(1 + [deltaE]_b[_cons]))                            ///
+>       (dailyE: (1 + [deltaE]_b[_cons])^(1/365) - 1)                 ///
+>       (E7:  (1 + [deltaE]_b[_cons])^(-7/365))                       ///
+>       (E42: (1 + [deltaE]_b[_cons])^(-42/365))                      ///
+>       (E98: (1 + [deltaE]_b[_cons])^(-98/365))                      ///
+>       (H7:  1/(1 + [deltaH]_b[_cons]*7/365))                        ///
+>       (H42: 1/(1 + [deltaH]_b[_cons]*42/365))                       ///
+>       (H98: 1/(1 + [deltaH]_b[_cons]*98/365))
+
+       rateE: ln(1 + [deltaE]_b[_cons])
+      dailyE: (1 + [deltaE]_b[_cons])^(1/365) - 1
+          E7: (1 + [deltaE]_b[_cons])^(-7/365)
+         E42: (1 + [deltaE]_b[_cons])^(-42/365)
+         E98: (1 + [deltaE]_b[_cons])^(-98/365)
+          H7: 1/(1 + [deltaH]_b[_cons]*7/365)
+         H42: 1/(1 + [deltaH]_b[_cons]*42/365)
+         H98: 1/(1 + [deltaH]_b[_cons]*98/365)
+
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       rateE |   4.510398   .2942209    15.33   0.000     3.933736     5.08706
+      dailyE |   .0124339   .0008161    15.24   0.000     .0108344    .0140335
+          E7 |   .9171348    .005175   177.22   0.000      .906992    .9272777
+         E42 |   .5951126   .0201479    29.54   0.000     .5556235    .6346017
+         E98 |    .297896   .0235327    12.66   0.000     .2517728    .3440192
+          H7 |   .9885124   .0005996  1648.50   0.000     .9873372    .9896877
+         H42 |   .9348185   .0032176   290.53   0.000     .9285121    .9411249
+         H98 |   .8600708   .0063551   135.33   0.000      .847615    .8725267
+------------------------------------------------------------------------------
+
+. 
 . *-------------------------------------------------------------------*
 . *   Heterogeneous Model                                             *
 . *-------------------------------------------------------------------*
 . 
-. global demog        "c.age i.male i.race"
+. * age removed: with deltaE in levels its coefficient pushed deltaE negative
+. * at older ages and the model would not converge
+. global demog        "i.male i.race"
 
-. global hetero       "c.age i.male i.race"
+. global hetero       "i.male i.race"
 
 . global kappavars    ""
 
@@ -741,31 +887,30 @@ waves 4 and 6 differ at 5%
 
 . ml maximize, difficult iterate(150)
 
-initial:       log pseudolikelihood = -63719.745
-rescale:       log pseudolikelihood = -63719.745
-rescale eq:    log pseudolikelihood = -63719.745
-Iteration 0:   log pseudolikelihood = -63719.745  (not concave)
-Iteration 1:   log pseudolikelihood = -63071.559  (not concave)
-Iteration 2:   log pseudolikelihood = -62364.524  (not concave)
-Iteration 3:   log pseudolikelihood = -62218.212  (not concave)
-Iteration 4:   log pseudolikelihood = -62021.737  (not concave)
-Iteration 5:   log pseudolikelihood = -62001.575  (not concave)
-Iteration 6:   log pseudolikelihood = -61951.108  (not concave)
-Iteration 7:   log pseudolikelihood = -61883.807  (not concave)
-Iteration 8:   log pseudolikelihood = -61810.576  (not concave)
-Iteration 9:   log pseudolikelihood = -61783.718  (not concave)
-Iteration 10:  log pseudolikelihood = -61776.373  (not concave)
-Iteration 11:  log pseudolikelihood = -61744.344  (not concave)
-Iteration 12:  log pseudolikelihood = -61709.199  
-Iteration 13:  log pseudolikelihood = -61690.297  
-Iteration 14:  log pseudolikelihood = -61686.724  
-Iteration 15:  log pseudolikelihood = -61686.316  
-Iteration 16:  log pseudolikelihood = -61686.294  
-Iteration 17:  log pseudolikelihood = -61686.294  
+initial:       log pseudolikelihood = -63691.478
+rescale:       log pseudolikelihood = -63691.478
+rescale eq:    log pseudolikelihood = -63691.478
+Iteration 0:   log pseudolikelihood = -63691.478  (not concave)
+Iteration 1:   log pseudolikelihood =  -62586.64  (not concave)
+Iteration 2:   log pseudolikelihood = -62244.992  (not concave)
+Iteration 3:   log pseudolikelihood = -62016.723  (not concave)
+Iteration 4:   log pseudolikelihood = -61991.832  (not concave)
+Iteration 5:   log pseudolikelihood = -61878.014  (not concave)
+Iteration 6:   log pseudolikelihood = -61863.396  (not concave)
+Iteration 7:   log pseudolikelihood = -61817.732  (not concave)
+Iteration 8:   log pseudolikelihood = -61799.266  (not concave)
+Iteration 9:   log pseudolikelihood = -61769.186  
+Iteration 10:  log pseudolikelihood = -61758.846  
+Iteration 11:  log pseudolikelihood = -61725.705  (not concave)
+Iteration 12:  log pseudolikelihood =  -61689.79  
+Iteration 13:  log pseudolikelihood = -61674.143  
+Iteration 14:  log pseudolikelihood = -61672.097  
+Iteration 15:  log pseudolikelihood = -61671.775  
+Iteration 16:  log pseudolikelihood = -61671.769  
 
                                                        Number of obs = 102,600
-                                                       Wald chi2(5)  =   21.32
-Log pseudolikelihood = -61686.294                      Prob > chi2   =  0.0007
+                                                       Wald chi2(4)  =   19.58
+Log pseudolikelihood = -61671.769                      Prob > chi2   =  0.0006
 
                                        (Std. err. adjusted for 540 clusters in id)
 ----------------------------------------------------------------------------------
@@ -773,111 +918,98 @@ Log pseudolikelihood = -61686.294                      Prob > chi2   =  0.0007
                  | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
 -----------------+----------------------------------------------------------------
 r                |
-             age |   .0025288   .0027354     0.92   0.355    -.0028325    .0078902
-                 |
             male |
-        1. Male  |  -.0470313   .0312251    -1.51   0.132    -.1082313    .0141687
+        1. Male  |    -.05316   .0335575    -1.58   0.113    -.1189316    .0126115
                  |
             race |
-1. Asian/Indian  |    .022164    .137563     0.16   0.872    -.2474545    .2917826
-    2. Coloured  |  -.1765067   .0947812    -1.86   0.063    -.3622746    .0092611
-       3. White  |  -.2387162    .069316    -3.44   0.001    -.3745731   -.1028593
+1. Asian/Indian  |  -.0043463   .1054078    -0.04   0.967    -.2109417    .2022491
+    2. Coloured  |  -.1521664   .0864228    -1.76   0.078     -.321552    .0172192
+       3. White  |   -.219545   .0540364    -4.06   0.000    -.3254544   -.1136355
                  |
-           _cons |   .4141903    .088491     4.68   0.000     .2407511    .5876295
+           _cons |   .4571808   .0295551    15.47   0.000     .3992539    .5151076
 -----------------+----------------------------------------------------------------
 phi              |
-             age |   .0001468   .0027686     0.05   0.958    -.0052795    .0055731
-                 |
             male |
-        1. Male  |   .1085643    .031902     3.40   0.001     .0460375    .1710911
+        1. Male  |   .1049452    .031296     3.35   0.001     .0436062    .1662842
                  |
             race |
-1. Asian/Indian  |   .2018019   .0574739     3.51   0.000     .0891552    .3144487
-    2. Coloured  |   .0611845   .0446096     1.37   0.170    -.0262487    .1486177
-       3. White  |   .1767029    .033405     5.29   0.000     .1112304    .2421754
+1. Asian/Indian  |   .1908849   .0569644     3.35   0.001     .0792366    .3025331
+    2. Coloured  |   .0619842   .0438968     1.41   0.158    -.0240519    .1480202
+       3. White  |   .1773527   .0326079     5.44   0.000     .1134423    .2412631
                  |
-           _cons |   .3551847   .0657838     5.40   0.000     .2262508    .4841187
+           _cons |   .3604135   .0237962    15.15   0.000     .3137739    .4070531
 -----------------+----------------------------------------------------------------
 eta              |
-             age |   .0042248   .0040669     1.04   0.299    -.0037462    .0121958
-                 |
             male |
-        1. Male  |   .0911285   .0395579     2.30   0.021     .0135964    .1686605
+        1. Male  |   .0933218    .039544     2.36   0.018      .015817    .1708267
                  |
             race |
-1. Asian/Indian  |   .1357553   .1107489     1.23   0.220    -.0813086    .3528191
-    2. Coloured  |   .2869159   .0841992     3.41   0.001     .1218885    .4519434
-       3. White  |   .2399044   .0545094     4.40   0.000      .133068    .3467409
+1. Asian/Indian  |   .1653516   .0902149     1.83   0.067    -.0114663    .3421695
+    2. Coloured  |   .2644099   .0792616     3.34   0.001       .10906    .4197598
+       3. White  |   .2242859   .0459079     4.89   0.000     .1343081    .3142637
                  |
-           _cons |   .6264061   .1071005     5.85   0.000      .416493    .8363192
+           _cons |   .7322645   .0343652    21.31   0.000     .6649099     .799619
 -----------------+----------------------------------------------------------------
 deltaE           |
-             age |   .0018501   .0175361     0.11   0.916    -.0325201    .0362203
-                 |
             male |
-        1. Male  |   .3809813   .1354659     2.81   0.005      .115473    .6464896
+        1. Male  |   .2982647   .4932836     0.60   0.545    -.6685535    1.265083
                  |
             race |
-1. Asian/Indian  |    .662327   .8514167     0.78   0.437    -1.006419    2.331073
-    2. Coloured  |  -.0561927   .2163757    -0.26   0.795    -.4802814    .3678959
-       3. White  |  -.2832412   .1588636    -1.78   0.075     -.594608    .0281257
+1. Asian/Indian  |   -175.966   110.9433    -1.59   0.113    -393.4109    41.47895
+    2. Coloured  |  -144.0478   118.9177    -1.21   0.226    -377.1222    89.02652
+       3. White  |  -173.4603   110.8929    -1.56   0.118    -390.8063     43.8857
                  |
-           _cons |   .5743617   .4704493     1.22   0.222    -.3477019    1.496425
+           _cons |   176.0462   110.9438     1.59   0.113    -41.39966     393.492
 -----------------+----------------------------------------------------------------
 deltaH           |
-             age |    .000397   .0153187     0.03   0.979    -.0296272    .0304211
-                 |
             male |
-        1. Male  |   .1282331   .3068642     0.42   0.676    -.4732097     .729676
+        1. Male  |   .2752984   .0871273     3.16   0.002     .1045321    .4460648
                  |
             race |
-1. Asian/Indian  |  -5.420468   .7152625    -7.58   0.000    -6.822357   -4.018579
-    2. Coloured  |  -1.884707   2.589601    -0.73   0.467    -6.960232    3.190819
-       3. White  |  -4.107047   .7538554    -5.45   0.000    -5.584576   -2.629517
+1. Asian/Indian  |    .449816   .3121909     1.44   0.150    -.1620669    1.061699
+    2. Coloured  |  -.0927108   .1434154    -0.65   0.518    -.3737999    .1883782
+       3. White  |  -.2409998   .1001557    -2.41   0.016    -.4373013   -.0446984
                  |
-           _cons |    5.56024   .8208247     6.77   0.000     3.951453    7.169027
+           _cons |   .5483748   .0606895     9.04   0.000     .4294257     .667324
 -----------------+----------------------------------------------------------------
 noiseRA          |
-             age |   .0003952    .000828     0.48   0.633    -.0012276     .002018
-                 |
             male |
-        1. Male  |    .001455   .0083974     0.17   0.862    -.0150036    .0179135
+        1. Male  |   .0017755   .0082502     0.22   0.830    -.0143946    .0179456
                  |
             race |
-1. Asian/Indian  |   -.022582   .0130032    -1.74   0.082    -.0480678    .0029037
-    2. Coloured  |   .0108564   .0142969     0.76   0.448    -.0171649    .0388778
-       3. White  |  -.0293384   .0084899    -3.46   0.001    -.0459783   -.0126985
+1. Asian/Indian  |  -.0187883   .0106475    -1.76   0.078    -.0396571    .0020804
+    2. Coloured  |   .0113522   .0140855     0.81   0.420    -.0162549    .0389593
+       3. White  |  -.0287972   .0081621    -3.53   0.000    -.0447945   -.0127998
                  |
-           _cons |   .1436622   .0199418     7.20   0.000     .1045771    .1827474
+           _cons |   .1513575   .0066776    22.67   0.000     .1382697    .1644453
 -----------------+----------------------------------------------------------------
 noiseDR          |
-             age |  -.0335012   .0410757    -0.82   0.415    -.1140081    .0470057
-                 |
             male |
-        1. Male  |   1.326049   .6010381     2.21   0.027      .148036    2.504062
+        1. Male  |   1.512965   .7344209     2.06   0.039     .0735263    2.952403
                  |
             race |
-1. Asian/Indian  |   .2758085   1.549379     0.18   0.859    -2.760918    3.312535
-    2. Coloured  |     4.6969   3.888694     1.21   0.227    -2.924799     12.3186
-       3. White  |   5.337496   2.218881     2.41   0.016     .9885685    9.686423
+1. Asian/Indian  |   .5538877   1.490187     0.37   0.710    -2.366825    3.474601
+    2. Coloured  |   3.895813   3.073192     1.27   0.205    -2.127533    9.919159
+       3. White  |   5.152109   1.998423     2.58   0.010     1.235272    9.068946
                  |
-           _cons |   2.321911   1.331285     1.74   0.081    -.2873588    4.931181
+           _cons |   1.726958   .3373011     5.12   0.000      1.06586    2.388056
 -----------------+----------------------------------------------------------------
 kappa            |
             wave |
-              2  |  -.3483915   .3569152    -0.98   0.329    -1.047932    .3511495
-              3  |  -.2036667   .3796644    -0.54   0.592    -.9477953    .5404619
-              4  |  -.8585134   .4247451    -2.02   0.043    -1.690998   -.0260284
-              5  |  -.1011848   .3695131    -0.27   0.784    -.8254171    .6230476
-              6  |   .4682243   .3746119     1.25   0.211    -.2660014     1.20245
+              2  |    .335049   .3576414     0.94   0.349    -.3659153    1.036013
+              3  |   .2059017   .3738321     0.55   0.582    -.5267956    .9385991
+              4  |    .871724   .4164701     2.09   0.036     .0554577     1.68799
+              5  |   .0906711   .3625153     0.25   0.802    -.6198458     .801188
+              6  |  -.4505663   .3660693    -1.23   0.218    -1.168049    .2669162
                  |
-           _cons |   -.152612   .3138733    -0.49   0.627    -.7677925    .4625684
+           _cons |   .2452614   .2919788     0.84   0.401    -.3270065    .8175292
 ----------------------------------------------------------------------------------
 
 . di as error "converged = " e(converged)
 converged = 1
 
-. estimates store mEHhetero, title(Exponential/Hyperbolic mixture by heterogenous preferences)
+. estimates store mEHhetero, title(Exponential/Hyperbolic mixture by heterogenous prefere
+> nces)
 
 . 
 . * Joint test of the wave effects on the mixing probability. This is the
@@ -890,8 +1022,8 @@ converged = 1
  ( 4)  [kappa]5.wave = 0
  ( 5)  [kappa]6.wave = 0
 
-           chi2(  5) =   11.30
-         Prob > chi2 =    0.0458
+           chi2(  5) =   11.32
+         Prob > chi2 =    0.0454
 
 . 
 . * Share of time choices made by the exponential rule, by wave
@@ -914,12 +1046,12 @@ Over:       wave
              |     Margin   std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
         wave |
-          1  |   .5380791   .0780132     6.90   0.000      .385176    .6909822
-          2  |   .6226951   .0670035     9.29   0.000     .4913706    .7540196
-          3  |   .5881393   .0668483     8.80   0.000      .457119    .7191596
-          4  |   .7332403   .0563148    13.02   0.000     .6228653    .8436153
-          5  |   .5631108   .0674694     8.35   0.000     .4308731    .6953485
-          6  |   .4217454   .0729994     5.78   0.000     .2786693    .5648215
+          1  |   .4389902   .0719079     6.10   0.000     .2980533    .5799271
+          2  |   .3588612   .0632933     5.67   0.000     .2348086    .4829138
+          3  |   .3890843   .0626784     6.21   0.000     .2662368    .5119317
+          4  |   .2465709   .0551053     4.47   0.000     .1385664    .3545753
+          5  |   .4167979   .0647231     6.44   0.000      .289943    .5436528
+          6  |   .5511467    .069486     7.93   0.000     .4149567    .6873367
 ------------------------------------------------------------------------------
 
 . 
@@ -934,81 +1066,82 @@ Over:       wave
 
  ( 1)  1bn.wave - 2.wave = 0
 
-           chi2(  1) =    0.95
-         Prob > chi2 =    0.3289
+           chi2(  1) =    0.88
+         Prob > chi2 =    0.3485
 
  ( 1)  1bn.wave - 3.wave = 0
 
-           chi2(  1) =    0.29
-         Prob > chi2 =    0.5918
+           chi2(  1) =    0.30
+         Prob > chi2 =    0.5820
 
  ( 1)  1bn.wave - 4.wave = 0
 
-           chi2(  1) =    4.14
-         Prob > chi2 =    0.0420
+           chi2(  1) =    4.51
+         Prob > chi2 =    0.0338
 waves 1 and 4 differ at 5%
 
  ( 1)  1bn.wave - 5.wave = 0
 
-           chi2(  1) =    0.07
-         Prob > chi2 =    0.7843
+           chi2(  1) =    0.06
+         Prob > chi2 =    0.8026
 
  ( 1)  1bn.wave - 6.wave = 0
 
-           chi2(  1) =    1.59
-         Prob > chi2 =    0.2075
+           chi2(  1) =    1.54
+         Prob > chi2 =    0.2145
 
  ( 1)  2.wave - 3.wave = 0
 
-           chi2(  1) =    0.16
-         Prob > chi2 =    0.6892
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7209
 
  ( 1)  2.wave - 4.wave = 0
 
-           chi2(  1) =    1.55
-         Prob > chi2 =    0.2126
+           chi2(  1) =    1.72
+         Prob > chi2 =    0.1903
 
  ( 1)  2.wave - 5.wave = 0
 
            chi2(  1) =    0.48
-         Prob > chi2 =    0.4864
+         Prob > chi2 =    0.4902
 
  ( 1)  2.wave - 6.wave = 0
 
-           chi2(  1) =    5.21
-         Prob > chi2 =    0.0224
+           chi2(  1) =    4.95
+         Prob > chi2 =    0.0260
 waves 2 and 6 differ at 5%
 
  ( 1)  3.wave - 4.wave = 0
 
-           chi2(  1) =    2.78
-         Prob > chi2 =    0.0957
+           chi2(  1) =    2.84
+         Prob > chi2 =    0.0920
 
  ( 1)  3.wave - 5.wave = 0
 
-           chi2(  1) =    0.07
-         Prob > chi2 =    0.7851
+           chi2(  1) =    0.10
+         Prob > chi2 =    0.7549
 
  ( 1)  3.wave - 6.wave = 0
 
-           chi2(  1) =    3.38
-         Prob > chi2 =    0.0662
+           chi2(  1) =    3.33
+         Prob > chi2 =    0.0681
 
  ( 1)  4.wave - 5.wave = 0
 
-           chi2(  1) =    3.74
-         Prob > chi2 =    0.0530
+           chi2(  1) =    3.99
+         Prob > chi2 =    0.0457
+waves 4 and 5 differ at 5%
 
  ( 1)  4.wave - 6.wave = 0
 
-           chi2(  1) =   11.32
-         Prob > chi2 =    0.0008
+           chi2(  1) =   11.37
+         Prob > chi2 =    0.0007
 waves 4 and 6 differ at 5%
 
  ( 1)  5.wave - 6.wave = 0
 
-           chi2(  1) =    2.35
-         Prob > chi2 =    0.1254
+           chi2(  1) =    2.18
+         Prob > chi2 =    0.1394
 
 . 
 . estout mEHwave mEHhetero using "$estimations/Mixture.tsv", ///
@@ -1016,6 +1149,121 @@ waves 4 and 6 differ at 5%
 >     cells( (b(star label("Estimate") fmt(3)) se(label("Std error") fmt(3)) )) ///
 >     stats(N ll, fmt(%5.0f %10.3f) labels(N "log-likelihood")) nobaselevels 
 (output written to estimates/Mixture.tsv)
+
+. 
+. *-------------------------------------------------------------------*
+. *   Is the share of exponential choices equal to 0.5 in each wave?  *
+. *-------------------------------------------------------------------*
+. 
+. * Wald test, wave by wave, of H0: share of exponential choices = 0.5 (a 50:50
+. * mixture), for the wave model and the heterogeneous model
+. foreach m in mEHwave mEHhetero {
+  2.     estimates restore `m'
+  3.     margins, over(wave) expression(invlogit(-predict(equation(kappa)))) post
+  4.     foreach w in 1 2 3 4 5 6 {
+  5.         test `w'.wave == 0.5
+  6.     }
+  7. }
+(results mEHwave are active now)
+
+Predictive margins                                     Number of obs = 103,360
+Model VCE: Robust
+
+Expression: invlogit(-predict(equation(kappa)))
+Over:       wave
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        wave |
+          1  |   .2859768    .053056     5.39   0.000      .181989    .3899647
+          2  |   .2666387   .0513836     5.19   0.000     .1659287    .3673487
+          3  |   .3330702   .0496147     6.71   0.000     .2358271    .4303132
+          4  |   .2032658   .0452426     4.49   0.000     .1145919    .2919397
+          5  |   .3132375   .0558713     5.61   0.000     .2037318    .4227433
+          6  |   .3592364   .0579076     6.20   0.000     .2457395    .4727333
+------------------------------------------------------------------------------
+
+ ( 1)  1bn.wave = .5
+
+           chi2(  1) =   16.27
+         Prob > chi2 =    0.0001
+
+ ( 1)  2.wave = .5
+
+           chi2(  1) =   20.63
+         Prob > chi2 =    0.0000
+
+ ( 1)  3.wave = .5
+
+           chi2(  1) =   11.32
+         Prob > chi2 =    0.0008
+
+ ( 1)  4.wave = .5
+
+           chi2(  1) =   43.02
+         Prob > chi2 =    0.0000
+
+ ( 1)  5.wave = .5
+
+           chi2(  1) =   11.17
+         Prob > chi2 =    0.0008
+
+ ( 1)  6.wave = .5
+
+           chi2(  1) =    5.91
+         Prob > chi2 =    0.0151
+(results mEHhetero are active now)
+
+Predictive margins                                     Number of obs = 102,600
+Model VCE: Robust
+
+Expression: invlogit(-predict(equation(kappa)))
+Over:       wave
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        wave |
+          1  |   .4389902   .0719079     6.10   0.000     .2980533    .5799271
+          2  |   .3588612   .0632933     5.67   0.000     .2348086    .4829138
+          3  |   .3890843   .0626784     6.21   0.000     .2662368    .5119317
+          4  |   .2465709   .0551053     4.47   0.000     .1385664    .3545753
+          5  |   .4167979   .0647231     6.44   0.000      .289943    .5436528
+          6  |   .5511467    .069486     7.93   0.000     .4149567    .6873367
+------------------------------------------------------------------------------
+
+ ( 1)  1bn.wave = .5
+
+           chi2(  1) =    0.72
+         Prob > chi2 =    0.3962
+
+ ( 1)  2.wave = .5
+
+           chi2(  1) =    4.97
+         Prob > chi2 =    0.0258
+
+ ( 1)  3.wave = .5
+
+           chi2(  1) =    3.13
+         Prob > chi2 =    0.0768
+
+ ( 1)  4.wave = .5
+
+           chi2(  1) =   21.15
+         Prob > chi2 =    0.0000
+
+ ( 1)  5.wave = .5
+
+           chi2(  1) =    1.65
+         Prob > chi2 =    0.1986
+
+ ( 1)  6.wave = .5
+
+           chi2(  1) =    0.54
+         Prob > chi2 =    0.4617
 
 . 
 . * -margins, post- has replaced the active estimates. Put the wave model back
@@ -1030,5 +1278,5 @@ waves 4 and 6 differ at 5%
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_4_Mixture.txt
   log type:  text
- closed on:  12 Oct 2026, 14:46:28
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ closed on:  29 Dec 2026, 20:08:06
+-----------------------------------------------------------------------------------------

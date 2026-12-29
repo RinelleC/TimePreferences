@@ -1,8 +1,8 @@
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_5_Figures.txt
   log type:  text
- opened on:  12 Oct 2026, 14:46:28
+ opened on:  29 Dec 2026, 20:08:06
 
 . 
 . *********************************************************************
@@ -48,7 +48,8 @@
   2.         di d(1`m'2020') " " _c
   3. }
 21915 21946 21975 22006 22036 22067 22097 22128 22159 22189 22220 22250 
-. * Full display is: 21915 21946 21975 22006 22036 22067 22097 22128 22159 22189 22220 22250
+. * Full display is: 21915 21946 21975 22006 22036 22067 22097 22128 22159 22189 22220 22
+> 250
 . * Select the months from February onwards
 . local months = "21946 21975 22006 22036 22067 22097 22128 22159 22189 22220 22250"
 
@@ -92,15 +93,24 @@ deaths_sa_~s |        314    69.11326    66.30528          0   219.5269
 . * Generate the bar legends
 . generate s = uniform()*12000
 
-. twoway  (bar s date if dec_c_sa == 1,   sort fcolor(blue*0.05) lcolor(blue*0.05)) || ///
->         (bar s date if dec_c_sa == 2,   sort fcolor(blue*0.15) lcolor(blue*0.15)) || ///
->         (bar s date if dec_c_sa == 3,   sort fcolor(blue*0.25) lcolor(blue*0.25)) || ///
->         (bar s date if dec_c_sa == 4,   sort fcolor(blue*0.35) lcolor(blue*0.35)) || ///
->         (bar s date if dec_c_sa == 5,   sort fcolor(blue*0.45) lcolor(blue*0.45)) || ///
->         (bar s date if dec_c_sa == 6,   sort fcolor(blue*0.55) lcolor(blue*0.55)) || ///
->         (bar s date if dec_c_sa == 7,   sort fcolor(blue*0.65) lcolor(blue*0.65)) || ///
->         (bar s date if dec_c_sa == 8,   sort fcolor(blue*0.75) lcolor(blue*0.75)) || ///
->         (bar s date if dec_c_sa == 9,   sort fcolor(blue*0.85) lcolor(blue*0.85)) || ///
+. twoway  (bar s date if dec_c_sa == 1,   sort fcolor(blue*0.05) lcolor(blue*0.05)) || //
+> /
+>         (bar s date if dec_c_sa == 2,   sort fcolor(blue*0.15) lcolor(blue*0.15)) || //
+> /
+>         (bar s date if dec_c_sa == 3,   sort fcolor(blue*0.25) lcolor(blue*0.25)) || //
+> /
+>         (bar s date if dec_c_sa == 4,   sort fcolor(blue*0.35) lcolor(blue*0.35)) || //
+> /
+>         (bar s date if dec_c_sa == 5,   sort fcolor(blue*0.45) lcolor(blue*0.45)) || //
+> /
+>         (bar s date if dec_c_sa == 6,   sort fcolor(blue*0.55) lcolor(blue*0.55)) || //
+> /
+>         (bar s date if dec_c_sa == 7,   sort fcolor(blue*0.65) lcolor(blue*0.65)) || //
+> /
+>         (bar s date if dec_c_sa == 8,   sort fcolor(blue*0.75) lcolor(blue*0.75)) || //
+> /
+>         (bar s date if dec_c_sa == 9,   sort fcolor(blue*0.85) lcolor(blue*0.85)) || //
+> /
 >         (bar s date if dec_c_sa == 10,  sort fcolor(blue*0.95) lcolor(blue*0.95)), ///
 >             legend(off) ytitle("") ///
 >             plotregion(lcolor(black) lwidth(thin)) ///
@@ -149,7 +159,8 @@ file figures/covid/d_sa_bar.gph saved
 . 
 . * Reset
 . mylabels 400(10)500, myscale(@) prefix(R) format(%4.2f) local(ylabel)
-400 "R400.00" 410 "R410.00" 420 "R420.00" 430 "R430.00" 440 "R440.00" 450 "R450.00" 460 "R460.00" 470 "R470.00" 480 "R480.00" 490 "R490.00" 500 "R500.00"
+400 "R400.00" 410 "R410.00" 420 "R420.00" 430 "R430.00" 440 "R440.00" 450 "R450.00" 460
+"R460.00" 470 "R470.00" 480 "R480.00" 490 "R490.00" 500 "R500.00"
 
 . 
 . * Combine all models starting with exponential
@@ -212,14 +223,20 @@ file estimates/pv500margin.dta saved
 
 . 
 . * Now plot the combined margins dataset
-. marginsplot using "$estimations/pv500margin", l1title("Rand", orientation(horizontal)) ///
+. marginsplot using "$estimations/pv500margin", l1title("Rand", orientation(horizontal)) 
+> ///
 >     ytitle("") ylabel(, angle(horizontal)) title("") ///
 >     xlabel("", format(%tdm)) xtitle("") ///
->     plot1opts(lwidth(thick) lpattern(solid) lcolor(`exp_colour') mcolor(`exp_colour')) ci1opts(lcolor(`exp_colour')) ///
->     plot2opts(lwidth(thick) lpattern(dash)  lcolor(`qh_colour')  mcolor(`qh_colour'))  ci2opts(lcolor(`qh_colur'))   ///
->     plot3opts(lwidth(thick) lpattern(solid) lcolor(`hyp_colour') mcolor(`hyp_colour')) ci3opts(lcolor(`hyp_colur'))  ///
->     plot4opts(lwidth(thick) lpattern(dash)  lcolor(`wei_colour') mcolor(`wei_colour')) ci4opts(lcolor(`wei_colur'))  ///
->     legend(order(5 "Exponential" 6 "QH" 7 "Hyperbolic" 8 "Weibull") size(small) cols(1) ring(0) pos(5) nobox) ///
+>     plot1opts(lwidth(thick) lpattern(solid) lcolor(`exp_colour') mcolor(`exp_colour')) 
+> ci1opts(lcolor(`exp_colour')) ///
+>     plot2opts(lwidth(thick) lpattern(dash)  lcolor(`qh_colour')  mcolor(`qh_colour'))  
+> ci2opts(lcolor(`qh_colour'))   ///
+>     plot3opts(lwidth(thick) lpattern(solid) lcolor(`hyp_colour') mcolor(`hyp_colour')) 
+> ci3opts(lcolor(`hyp_colour'))  ///
+>     plot4opts(lwidth(thick) lpattern(dash)  lcolor(`wei_colour') mcolor(`wei_colour')) 
+> ci4opts(lcolor(`wei_colour'))  ///
+>     legend(order(5 "Exponential" 6 "QH" 7 "Hyperbolic" 8 "Weibull") size(small) cols(1)
+>  ring(0) pos(5) nobox) ///
 >     saving("$timepref/presentvalue", replace)
 
 Variables that uniquely identify margins:
@@ -227,20 +244,25 @@ file figures/timepreferences/presentvalue.gph saved
 
 . 
 . * Caption
-. local caption ""The circles represent point estimates with 95% confidence intervals. The solid blue line shows time preferences under Exponential discounting, the dashed purple" "line QH discounting
-> , the solid green line Hyperbolic discounting, and the dashed yellow line Weibull discounting. Daily national COVID-19 infection rate (blue)" "and death rate(red) in South Africa are indicated in th
-> e horizontal bars.""
+. local caption ""The circles represent point estimates with 95% confidence intervals. Th
+> e solid blue line shows time preferences under Exponential discounting, the dashed purp
+> le" "line QH discounting, the solid green line Hyperbolic discounting, and the dashed o
+> range line Weibull discounting. Daily national COVID-19 infection rate (blue)" "and dea
+> th rate (red) in South Africa are indicated in the horizontal bars.""
 
 . 
 . * Combine the graphs and export
-. gr combine "$timepref/presentvalue.gph" "$covid/c_sa_bar.gph" "$covid/d_sa_bar.gph", ///
+. gr combine "$timepref/presentvalue.gph" "$covid/c_sa_bar.gph" "$covid/d_sa_bar.gph", //
+> /
 >     cols(1) imargin(zero) xcommon ///
 >     title("Discounting Behaviour", size(vlarge)) ///
 >     subtitle("Based on the Present Value of a R500 Reward Received in 14 Days", ///
 >         size(medium) margin(medsmall)) caption(`caption', size(vsmall))
 
 . graph export "$timepref/discountingbehaviour.pdf", replace
-file /Volumes/RinellePhD/TimePreferences/figures/timepreferences/discountingbehaviour.pdf saved as PDF format
+file
+    /Volumes/RinellePhD/TimePreferences/figures/timepreferences/discountingbehaviour.pd
+    > f saved as PDF format
 
 . 
 . *********************************************************************
@@ -269,7 +291,7 @@ file /Volumes/RinellePhD/TimePreferences/figures/timepreferences/discountingbeha
 . generate double ci_ub_plot = min(_ci_ub, `ymax')
 
 . 
-. * Colors for each race group
+. * Colours for each race group
 . local c0 "cranberry*.7"
 
 . local c1 "midblue*.7"
@@ -291,23 +313,34 @@ file /Volumes/RinellePhD/TimePreferences/figures/timepreferences/discountingbeha
 >                 (rcap ci_lb_full ci_ub_full wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_full ci_ub_full wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_full ci_ub_full wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(450(10)500, angle(horizontal) labgap(small)) yscale(range(450 500)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->                 title("Discounting Behaviour by Ethnic Group" "Exponential Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Exponential Discounting.", size(vs
-> mall)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>                 title("Discounting Behaviour by Ethnic Group" "Exponential Discounting"
+> , linegap(2) margin(medium) size(vlarge) color(black)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 caption("Point estimates represented by the circles with 95% confidence
+>  intervals. Estimates show the present value of R500 received in 14 days for" "each eth
+> nic group, under Exponential Discounting.", size(vsmall)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph export "$explanatory/Race_Exponential.png", replace
-file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Exponential.png saved as PNG format
+file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Exponential.png saved
+    as PNG format
 
 . 
 . * plain graph
@@ -315,21 +348,29 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Exponential.pn
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(450(10)500, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->         title("Exponential", box ring(0) pos(11) fcolor(khaki) color(black) size(medsmall)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>         title("Exponential", box ring(0) pos(11) fcolor(khaki) color(black) size(medsma
+> ll)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph save "$explanatory/Race_Exponential_plain", replace 
-(file figures/explanatory/Race_Exponential_plain.gph not found)
 file figures/explanatory/Race_Exponential_plain.gph saved
 
 . 
@@ -374,23 +415,34 @@ file figures/explanatory/Race_Exponential_plain.gph saved
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(450(10)500, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->                 title("Discounting Behaviour by Ethnic Group" "Hyperbolic Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Hyperbolic Discounting.", size(vsm
-> all)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>                 title("Discounting Behaviour by Ethnic Group" "Hyperbolic Discounting",
+>  linegap(2) margin(medium) size(vlarge) color(black)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 caption("Point estimates represented by the circles with 95% confidence
+>  intervals. Estimates show the present value of R500 received in 14 days for" "each eth
+> nic group, under Hyperbolic Discounting.", size(vsmall)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph export "$explanatory/Race_Hyperbolic.png", replace
-file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Hyperbolic.png saved as PNG format
+file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Hyperbolic.png saved
+    as PNG format
 
 . 
 . * plain graph
@@ -398,21 +450,29 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Hyperbolic.png
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(450(10)500, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->         title("Hyperbolic", box ring(0) pos(11) fcolor(khaki) color(black) size(medsmall)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>         title("Hyperbolic", box ring(0) pos(11) fcolor(khaki) color(black) size(medsmal
+> l)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph save "$explanatory/Race_Hyperbolic_plain", replace 
-(file figures/explanatory/Race_Hyperbolic_plain.gph not found)
 file figures/explanatory/Race_Hyperbolic_plain.gph saved
 
 . 
@@ -457,23 +517,34 @@ file figures/explanatory/Race_Hyperbolic_plain.gph saved
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->                 title("Discounting Behaviour by Ethnic Group" "QH Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under QH Discounting.", size(vsmall)) //
-> /
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>                 title("Discounting Behaviour by Ethnic Group" "QH Discounting", linegap
+> (2) margin(medium) size(vlarge) color(black)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 caption("Point estimates represented by the circles with 95% confidence
+>  intervals. Estimates show the present value of R500 received in 14 days for" "each eth
+> nic group, under QH Discounting.", size(vsmall)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph export "$explanatory/Race_QuasiHyperbolic.png", replace
-file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_QuasiHyperbolic.png saved as PNG format
+file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_QuasiHyperbolic.png
+    saved as PNG format
 
 . 
 . * plain graph
@@ -481,21 +552,29 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_QuasiHyperboli
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->         title("Quasi-Hyperbolic", box ring(0) pos(1) fcolor(khaki) color(black) size(medsmall)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>         title("Quasi-Hyperbolic", box ring(0) pos(1) fcolor(khaki) color(black) size(me
+> dsmall)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph save "$explanatory/Race_QuasiHyperbolic_plain", replace 
-(file figures/explanatory/Race_QuasiHyperbolic_plain.gph not found)
 file figures/explanatory/Race_QuasiHyperbolic_plain.gph saved
 
 . 
@@ -540,23 +619,34 @@ file figures/explanatory/Race_QuasiHyperbolic_plain.gph saved
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->                 title("Discounting Behaviour by Ethnic Group" "Weibull Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Weibull Discounting.", size(vsmall
-> )) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>                 title("Discounting Behaviour by Ethnic Group" "Weibull Discounting", li
+> negap(2) margin(medium) size(vlarge) color(black)) ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 caption("Point estimates represented by the circles with 95% confidence
+>  intervals. Estimates show the present value of R500 received in 14 days for" "each eth
+> nic group, under Weibull Discounting.", size(vsmall)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph export "$explanatory/Race_Weibull.png", replace
-file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Weibull.png saved as PNG format
+file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Weibull.png saved as
+    PNG format
 
 . 
 . * plain graph
@@ -564,18 +654,27 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Weibull.png sa
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 1, lcolor(`c1'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 2, lcolor(`c2'%50)) ///
 >                 (rcap ci_lb_plot ci_ub_plot wave if race == 3, lcolor(`c3'%50)) ///
->                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(medthick) msymbol(O)) ///
->                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(medthick) msymbol(O)), ///
->                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6", labgap(small)) ///
+>                 (connected _margin wave if race == 0, lcolor(`c0') mcolor(`c0') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 1, lcolor(`c1') mcolor(`c1') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 2, lcolor(`c2') mcolor(`c2') lwidth(
+> medthick) msymbol(O)) ///
+>                 (connected _margin wave if race == 3, lcolor(`c3') mcolor(`c3') lwidth(
+> medthick) msymbol(O)), ///
+>                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
+> ", labgap(small)) ///
 >                 xtitle("") ///
 >         ylabel(, angle(horizontal) labgap(small)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
->         title("Weibull", box ring(0) pos(1) fcolor(khaki) color(black) size(medsmall)) ///
->                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
->                            rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
->                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
+>         title("Weibull", box ring(0) pos(1) fcolor(khaki) color(black) size(medsmall)) 
+> ///
+>                 legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White")
+>  ///
+>                            rows(1) position(6) region(lcolor(black)) size(small) symxsi
+> ze(*.6) keygap(*.6) colgap(*2)) ///
+>                 graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(
+> 5) 
 
 . graph save "$explanatory/Race_Weibull_plain", replace 
 file figures/explanatory/Race_Weibull_plain.gph saved
@@ -589,28 +688,34 @@ file figures/explanatory/Race_Weibull_plain.gph saved
 
 . graph use "$explanatory/Race_Hyperbolic_plain.gph",         name(hyperbolic, replace)
 
-. //graph use "$explanatory/Race_QuasiHyperbolic_plain.gph",    name(quasihyperbolic, replace)
+. //graph use "$explanatory/Race_QuasiHyperbolic_plain.gph",    name(quasihyperbolic, rep
+> lace)
 . //graph use "$explanatory/Race_Weibull_plain.gph",            name(weib, replace)
 . 
 . * caption 
-. local caption "The circles represent point estimates. 95% confidence intervals. Estimates show the present values for each ethnic group. "
+. local caption "The circles represent point estimates. 95% confidence intervals. Estimat
+> es show the present value of R500 received in 14 days for each ethnic group."
 
 . 
 . grc1leg2        exponential hyperbolic, ///
 >                         cols(2) legendfrom(exponential) ///
 >                         b1title(`b1title', size(small)) ///
 >                         l1title("Rand", size(small) orientation(horizontal)) ///
->                         position(6) ring(2) graphregion(fcolor(white) color(white)) xtob1title ytol1title ///
->                         title("Discounting Behaviour By Ethnic Group", size(vlarge) color(black) span justification(right)) ///
+>                         position(6) ring(2) graphregion(fcolor(white) color(white)) xto
+> b1title ytol1title ///
+>                         title("Discounting Behaviour By Ethnic Group", size(vlarge) col
+> or(black) span justification(right)) ///
 >                         caption(`caption', size(vsmall) margin(small)) 
 -grc1leg2- working...
 Warning: Because the legend borrowed for the combined graph is not "complete",
-automatic resizing of legend markers is disabled and grc1leg2 ignores the option -lmsize-.
+automatic resizing of legend markers is disabled and grc1leg2 ignores the option -lmsize-
+> .
 See the discussion of "known issues" in grc1leg2's help file here.
 
 . 
 . graph export "$explanatory/RaceCombined.png", replace 
-file /Volumes/RinellePhD/TimePreferences/figures/explanatory/RaceCombined.png saved as PNG format
+file /Volumes/RinellePhD/TimePreferences/figures/explanatory/RaceCombined.png saved as
+    PNG format
 
 . 
 . erase     "$explanatory/Race_Exponential_plain.gph"
@@ -628,5 +733,5 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/RaceCombined.png sa
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_5_Figures.txt
   log type:  text
- closed on:  12 Oct 2026, 14:48:43
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ closed on:  29 Dec 2026, 20:10:22
+-----------------------------------------------------------------------------------------

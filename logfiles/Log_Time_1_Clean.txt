@@ -1,13 +1,12 @@
-----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_1_Clean.txt
   log type:  text
- opened on:  12 Oct 2026, 08:38:54
+ opened on:  29 Dec 2026, 17:57:52
 
 . 
 . *******************************************************************************
-. ***             6.1 -- Drop USA & unnecessary variables, drop other tasks       
->     ***
+. ***             6.1 -- Drop USA & unnecessary variables, drop other tasks           ***
 . *******************************************************************************
 . 
 . * Keep only Risk and Time task observations 
@@ -26,8 +25,8 @@
 
 . drop rsa_covid_info_* rsa_covid_information rsa_information_confidence 
 
-. drop rsa_experts_confidence rsa_covid_one_month rsa_covid_peak_capetown rsa_covi
-> d_situation_one_month 
+. drop rsa_experts_confidence rsa_covid_one_month rsa_covid_peak_capetown rsa_covid_situa
+> tion_one_month 
 
 . drop covid_*     
 
@@ -72,10 +71,9 @@
 . drop usa
 
 . 
-. 
 . *******************************************************************************
-. ***             6.2 -- Generate, relabel, and rename variables                  
->         ***
+. ***             6.2 -- Generate, relabel, and rename variables                         
+>  ***
 . *******************************************************************************
 . 
 . rename rsa_race race 
@@ -83,10 +81,9 @@
 . rename subjectid id 
 
 . 
-. 
 . *******************************************************************************
-. ***             6.3 -- Calculate Covid Deaths                                   
->         ***
+. ***             6.3 -- Calculate Covid Deaths                                          
+>  ***
 . *******************************************************************************
 . 
 . * Generate Covid cumulative deaths scale for complementary analyses 
@@ -131,14 +128,11 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 
 . 
 . * Add the squared term
-. capture: generate covid_scale_deaths_sq = covid_scale_deaths * covid_scale_death
-> s
+. capture: generate covid_scale_deaths_sq = covid_scale_deaths * covid_scale_deaths
 
 . 
-. 
 . *******************************************************************************
-. ***             6.4 -- New Condensed Anxiety and Depression Variables           
->     ***
+. ***             6.4 -- New Condensed Anxiety and Depression Variables               ***
 . *******************************************************************************
 . 
 . * Anxiety condensed (from 21 items to 4 items, according to GAD-7)
@@ -174,8 +168,7 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 . gen anxcat = . 
 (103,360 missing values generated)
 
-. replace anxcat = 1 if (anxiety_total >= 0  & anxiety_total <= 4)    // minimal a
-> nxiety
+. replace anxcat = 1 if (anxiety_total >= 0  & anxiety_total <= 4)    // minimal anxiety
 (32,680 real changes made)
 
 . replace anxcat = 2 if (anxiety_total >= 5  & anxiety_total <= 9)    // mild 
@@ -184,8 +177,7 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 . replace anxcat = 3 if (anxiety_total >= 10 & anxiety_total <= 14)   // moderate
 (21,090 real changes made)
 
-. replace anxcat = 4 if (anxiety_total >= 15)                         // severe an
-> xiety 
+. replace anxcat = 4 if (anxiety_total >= 15)                         // severe anxiety 
 (15,960 real changes made)
 
 . * 
@@ -206,7 +198,6 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 ------------+-----------------------------------
       Total |    103,360      100.00
 
-. 
 . 
 . * Depression condensed (from 27 categories to 5 categories)
 . tab depression_total, m  
@@ -246,23 +237,20 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 . gen depcat = . 
 (103,360 missing values generated)
 
-. replace depcat = 1 if (depression_total >= 0  & depression_total <= 4)  // minim
-> al
+. replace depcat = 1 if (depression_total >= 0  & depression_total <= 4)  // minimal
 (27,360 real changes made)
 
 . replace depcat = 2 if (depression_total >= 5  & depression_total <= 9)  // mild 
 (32,680 real changes made)
 
-. replace depcat = 3 if (depression_total >= 10 & depression_total <= 14) // moder
-> ate
+. replace depcat = 3 if (depression_total >= 10 & depression_total <= 14) // moderate
 (21,090 real changes made)
 
-. replace depcat = 4 if (depression_total >= 15 & depression_total <= 19) // moder
-> ate severe
+. replace depcat = 4 if (depression_total >= 15 & depression_total <= 19) // moderate sev
+> ere
 (14,630 real changes made)
 
-. replace depcat = 5 if (depression_total >= 20 & depression_total <= 27) // sever
-> e 
+. replace depcat = 5 if (depression_total >= 20 & depression_total <= 27) // severe 
 (7,600 real changes made)
 
 . tab depression_total depcat, m 
@@ -335,8 +323,8 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
                 Total |     7,600 |   103,360 
 
 . * 
-. label define depressionlabel 1 "Minimal Depression" 2 "Mild Depression" 3 "Moder
-> ate Depression" 4 "Moderate Severe Depression" 5 "Severe Depression"
+. label define depressionlabel 1 "Minimal Depression" 2 "Mild Depression" 3 "Moderate Dep
+> ression" 4 "Moderate Severe Depression" 5 "Severe Depression"
 
 . label val depcat depressionlabel 
 
@@ -354,7 +342,6 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 ------------------------------+-----------------------------------
                         Total |    103,360      100.00
 
-. 
 . 
 . * Depression condensed (from 27 categories to 3 categories)
 . tab depcat, m  
@@ -375,12 +362,11 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
 . replace depcat2 = 1 if (depcat == 1)                // no or minimal depression 
 (27,360 real changes made)
 
-. replace depcat2 = 2 if (depcat == 2 | depcat == 3)  // mild or moderate depressi
-> on 
+. replace depcat2 = 2 if (depcat == 2 | depcat == 3)  // mild or moderate depression 
 (53,770 real changes made)
 
-. replace depcat2 = 3 if (depcat == 4 | depcat == 5)  // moderate severe or severe
->  depression 
+. replace depcat2 = 3 if (depcat == 4 | depcat == 5)  // moderate severe or severe depres
+> sion 
 (22,230 real changes made)
 
 . tab depcat depcat2, m
@@ -397,8 +383,8 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
                 Total |    27,360     53,770     22,230 |   103,360 
 
 . * 
-. label define depressionlabel2 1 "None or Minimal Depression" 2 "Mild or Moderate
->  Depression" 3 "Moderate Severe or Severe Depression"
+. label define depressionlabel2 1 "None or Minimal Depression" 2 "Mild or Moderate Depres
+> sion" 3 "Moderate Severe or Severe Depression"
 
 . label val depcat2 depressionlabel2
 
@@ -415,12 +401,11 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
                                   Total |    103,360      100.00
 
 . 
-. 
 . *******************************************************************************
 . 
 . log close 
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_1_Clean.txt
   log type:  text
- closed on:  12 Oct 2026, 08:38:55
-----------------------------------------------------------------------------------
+ closed on:  29 Dec 2026, 17:57:52
+-----------------------------------------------------------------------------------------
