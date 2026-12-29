@@ -154,6 +154,64 @@ di as error "converged = " e(converged)
 estimates store mEH, title(Exponential/Hyperbolic mixture)
 local llM = e(ll)
 
+/* Multi-start search. The mixture likelihood has (at least) two local maxima.
+   In both, the data split into a patient majority (~70%) and an impatient
+   minority (~30%); what differs is WHICH functional form is attached to which
+   group:
+     mode A: patient = exponential (deltaE ~ 0.7),  impatient = hyperbolic (k ~ 4.9)
+     mode B: patient = hyperbolic  (k ~ 0.6),       impatient = exponential (deltaE ~ 87)
+   Over 7-98 day delays the two forms give similar discount factors for each
+   group, so the two modes are close in fit, and which one -ml- reaches depends
+   on the starting values. The default start lands on mode A, but mode B has a
+   higher log likelihood. So: try several starts and KEEP THE BEST converged
+   fit (same N) as mEH. Everything below (checks, table, wave and heterogeneous
+   models) then uses that fit.
+        alt1  the two discount rates swapped
+        alt2  start mostly hyperbolic
+        alt3  start mostly exponential
+        alt4  the two discount rates pulled apart
+        alt5  start near mode B directly (fast exponential, slow hyperbolic) */
+local dElow  = `dE'/2
+local dHhigh = `dH'*2
+local dEbig  = `dE'*50
+local dHlow  = `dH'/2
+local alt1 "`r0' `phi0' `eta0' `dH' `dE' `noiseRA0' `noiseDR0' 0"
+local alt2 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' 1.5"
+local alt3 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' -1.5"
+local alt4 "`r0' `phi0' `eta0' `dElow' `dHhigh' `noiseRA0' `noiseDR0' 0"
+local alt5 "`r0' `phi0' `eta0' `dEbig' `dHlow' `noiseRA0' `noiseDR0' 1"
+
+local bestll  = `llM'
+local bestsrc "default start"
+forvalues a = 1/5 {
+    capture {
+        ml model lf ml_rdu_discount_mixed (r: choice $riskvars $timevars =) (phi:) ///
+            (eta:) (deltaE:) (deltaH:) (noiseRA:) (noiseDR:) (kappa:),             ///
+            cluster(id) technique($maxtech)
+        ml init `alt`a'', copy
+        ml maximize, difficult nolog iterate(300)
+    }
+    if _rc {
+        di as error "alt`a' (`alt`a''): failed, rc = " _rc
+    }
+    else {
+        di "alt`a': ll = " %14.6f e(ll) ", converged = " e(converged) ", N = " e(N)   ///
+           ", deltaE = " %7.4f [deltaE]_b[_cons] ", deltaH = " %7.4f [deltaH]_b[_cons] ///
+           ", kappa = " %7.4f [kappa]_b[_cons]
+        if e(converged) == 1 & e(N) == `NE' & e(ll) > `bestll' + 0.001 {
+            estimates store mEH, title(Exponential/Hyperbolic mixture)
+            local bestll  = e(ll)
+            local bestsrc "alt`a'"
+        }
+    }
+}
+
+* Go back to the best fit found and report it in full
+estimates restore mEH
+local llM = e(ll)
+di as error "Mixture reported below comes from: `bestsrc' (ll = " %14.3f `llM' ")"
+estimates replay mEH
+
 * Share of time choices made by each rule. Only meaningful as written when
 * there are no covariates on kappa.
 nlcom (probExp: invlogit(-[kappa]_b[_cons])) (probHyp: invlogit([kappa]_b[_cons]))
@@ -204,36 +262,8 @@ foreach d in `r(min)' `r(p50)' `r(max)' {
        "   hyperbolic " %6.4f (1/(1 + [deltaH]_b[_cons]*`d'/365))
 }
 
-/* 5. Try other starting values. All the sensible ones should land on the same
-      log likelihood and the same deltas. If one lands somewhere better, check
-      its e(converged) and e(N) before believing it.
-        alt1  the two discount rates swapped
-        alt2  start mostly hyperbolic
-        alt3  start mostly exponential
-        alt4  the two discount rates pulled apart */
-local dElow  = `dE'/2
-local dHhigh = `dH'*2
-local alt1 "`r0' `phi0' `eta0' `dH' `dE' `noiseRA0' `noiseDR0' 0"
-local alt2 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' 1.5"
-local alt3 "`r0' `phi0' `eta0' `dE' `dH' `noiseRA0' `noiseDR0' -1.5"
-local alt4 "`r0' `phi0' `eta0' `dElow' `dHhigh' `noiseRA0' `noiseDR0' 0"
-
-forvalues a = 1/4 {
-    capture {
-        ml model lf ml_rdu_discount_mixed (r: choice $riskvars $timevars =) (phi:) ///
-            (eta:) (deltaE:) (deltaH:) (noiseRA:) (noiseDR:) (kappa:),             ///
-            cluster(id) technique($maxtech)
-        ml init `alt`a'', copy
-        ml maximize, difficult nolog iterate(150)
-    }
-    if _rc di as error "alt`a' (`alt`a''): failed, rc = " _rc
-    else    di "alt`a': ll = " %14.6f e(ll) ", converged = " e(converged)          ///
-               ", deltaE = " %7.4f [deltaE]_b[_cons] ", deltaH = " %7.4f [deltaH]_b[_cons] ///
-               ", kappa = " %7.4f [kappa]_b[_cons]
-}
-
-* The loop leaves the last alternative fit active, so go back to the mixture.
-estimates restore mEH
+/* 5. (Multi-start search moved up, directly after the mixture is fitted, so
+      that the fit reported below is the best one found. See there.) */
 
 *-------------------------------------------------------------------*
 *   Table                                                           *
@@ -347,8 +377,10 @@ estimates restore mEHwave
 *   Heterogeneous Model                                             *
 *-------------------------------------------------------------------*
 
-global demog        "c.age i.male i.race"
-global hetero       "c.age i.male i.race"
+* age removed: with deltaE in levels its coefficient pushed deltaE negative
+* at older ages and the model would not converge
+global demog        "i.male i.race"
+global hetero       "i.male i.race"
 global kappavars    ""
 
 estimates restore mEH
@@ -386,6 +418,20 @@ estout mEHwave mEHhetero using "$estimations/Mixture.tsv", ///
     replace starlevels(* 0.05 ** 0.01 *** 0.001) varlabels("$varlabels") ///
     cells( (b(star label("Estimate") fmt(3)) se(label("Std error") fmt(3)) )) ///
     stats(N ll, fmt(%5.0f %10.3f) labels(N "log-likelihood")) nobaselevels 
+
+*-------------------------------------------------------------------*
+*   Is the share of exponential choices equal to 0.5 in each wave?  *
+*-------------------------------------------------------------------*
+
+* Wald test, wave by wave, of H0: share of exponential choices = 0.5 (a 50:50
+* mixture), for the wave model and the heterogeneous model
+foreach m in mEHwave mEHhetero {
+    estimates restore `m'
+    margins, over(wave) expression(invlogit(-predict(equation(kappa)))) post
+    foreach w in 1 2 3 4 5 6 {
+        test `w'.wave == 0.5
+    }
+}
 
 * -margins, post- has replaced the active estimates. Put the wave model back
 * before doing anything else with it.
