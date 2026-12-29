@@ -127,7 +127,7 @@ forvalues w = 1/6 {
     * Evaluate Discount rate at different horizons, specified in days
     foreach x of numlist 7 14 42 84 {
         di as error "Hyperbolic discount rate evaluated at `x' day horizon"
-        nlcom (EXPDiscountRate : (1/(1+[delta]_cons)^(`x'/365))^(-1/(`x'/365)) - 1)
+        nlcom (HYPDiscountRate : (1 + [delta]_cons*(`x'/365))^(1/(`x'/365)) - 1)
     }	
 
     *-------------------------------------------*
@@ -574,6 +574,20 @@ estout m1hetero m2hetero m3hetero m4hetero using "$estimations/Allmodels_Heterog
         }
     }
 
+    *-------------------------------------------*
+    *       Joint Test of Equality: PVs         *
+    *-------------------------------------------*
+    
+	local t (14/365)
+	local e1 500*(1/((1+predict(equation(delta)))^`t'))
+	local e2 500*predict(equation(beta))*(1/((1+predict(equation(delta)))^`t'))
+	local e3 500*(1/(1+predict(equation(delta))*`t'))
+	local e4 500*exp(-predict(equation(delta))*(`t'^(1/predict(equation(beta)))))
+	forvalues m = 1/4 {
+    	estimates restore m`m'hetero
+    	margins, over(wave) expression(`e`m'') post
+    	test (1.wave==2.wave) (1.wave==3.wave) (1.wave==4.wave) (1.wave==5.wave) (1.wave==6.wave)
+		}
 
 *********************************************************************
 *** 	7.4 -- Getting metrics for the graphs					  ***
@@ -600,7 +614,6 @@ tab lldelay if time==1 & ssdelay==7
 tab lldelay if time==1 & ssdelay==14 
 gen delaydiff = lldelay - ssdelay 
 tab delaydiff, m 
-
 
 *********************************************************************
 
