@@ -201,7 +201,7 @@ twoway 	(rcap ci_lb_full ci_ub_full wave if race == 0, lcolor(`c0'%50)) ///
 		title("Discounting Behaviour by Ethnic Group" "Exponential Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
 		legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
 			   rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
-		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Exponential Discounting.", size(vsmall)) ///
+		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present value of R500 received in 14 days for" "each ethnic group, under Exponential Discounting.", size(vsmall)) ///
 		graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
 graph export "$explanatory/Race_Exponential.png", replace
 
@@ -263,7 +263,7 @@ twoway 	(rcap ci_lb_plot ci_ub_plot wave if race == 0, lcolor(`c0'%50)) ///
 		title("Discounting Behaviour by Ethnic Group" "Hyperbolic Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
 		legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
 			   rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
-		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Hyperbolic Discounting.", size(vsmall)) ///
+		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present value of R500 received in 14 days for" "each ethnic group, under Hyperbolic Discounting.", size(vsmall)) ///
 		graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
 graph export "$explanatory/Race_Hyperbolic.png", replace
 
@@ -325,7 +325,7 @@ twoway 	(rcap ci_lb_plot ci_ub_plot wave if race == 0, lcolor(`c0'%50)) ///
 		title("Discounting Behaviour by Ethnic Group" "QH Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
 		legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
 			   rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
-		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under QH Discounting.", size(vsmall)) ///
+		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present value of R500 received in 14 days for" "each ethnic group, under QH Discounting.", size(vsmall)) ///
 		graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
 graph export "$explanatory/Race_QuasiHyperbolic.png", replace
 
@@ -387,7 +387,7 @@ twoway 	(rcap ci_lb_plot ci_ub_plot wave if race == 0, lcolor(`c0'%50)) ///
 		title("Discounting Behaviour by Ethnic Group" "Weibull Discounting", linegap(2) margin(medium) size(vlarge) color(black)) ///
 		legend(order(5 "Black/African" 6 "Asian/Indian" 7 "Coloured" 8 "White") ///
 			   rows(1) position(6) region(lcolor(black)) size(small) symxsize(*.6) keygap(*.6) colgap(*2)) ///
-		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present values for each ethnic group," "under Weibull Discounting.", size(vsmall)) ///
+		caption("Point estimates represented by the circles with 95% confidence intervals. Estimates show the present value of R500 received in 14 days for" "each ethnic group, under Weibull Discounting.", size(vsmall)) ///
 		graphregion(fcolor(white) color(white)) scheme(s1color) xsize(7) ysize(5) 
 graph export "$explanatory/Race_Weibull.png", replace
 
@@ -420,7 +420,7 @@ graph use "$explanatory/Race_Hyperbolic_plain.gph",         name(hyperbolic, rep
 //graph use "$explanatory/Race_Weibull_plain.gph",            name(weib, replace)
 
 * caption 
-local caption "The circles represent point estimates. 95% confidence intervals. Estimates show the present values for each ethnic group. "
+local caption "The circles represent point estimates. 95% confidence intervals. Estimates show the present value of R500 received in 14 days for each ethnic group."
 
 grc1leg2 	exponential hyperbolic, ///
 			cols(2) legendfrom(exponential) ///
