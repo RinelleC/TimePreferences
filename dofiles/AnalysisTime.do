@@ -36,6 +36,8 @@ global ufunc "crra"
         cluster(id) technique(nr) init(0.351 0.489 0.8839 1.48568 0.1423 6.268, copy)
 	ml maximize, difficult
 
+	di as error "converged = " e(converged)
+
 	estimates store m1
 
 	esttab m1 using "$stata_tables/ml_model_homogenous.rtf" , replace ///
@@ -59,7 +61,7 @@ global ufunc "crra"
 	    (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
 	    cluster(id) technique(nr) init(0.351 0.489 0.8839 0.978 1.48568 0.1423 6.268, copy)
 	ml maximize, difficult
-
+	
 	estimates store m2
 
 	esttab m2 using "$stata_tables/ml_model_homogenous.rtf" , append ///
@@ -72,6 +74,8 @@ global ufunc "crra"
 	    (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
 	    cluster(id) technique(nr) continue 
 	ml maximize, difficult
+
+	di as error "converged = " e(converged)
 
 	estimates store m2wave 
 
@@ -94,6 +98,8 @@ forvalues w = 1/6 {
 	    cluster(id) technique(nr) continue
 	ml maximize, difficult
 
+	di as error "converged = " e(converged)
+
 	estimates store m2_w`w'
     }
 	
@@ -108,6 +114,8 @@ forvalues w = 1/6 {
 	    (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
 	    cluster(id) technique(nr) init(0.351 0.489 0.8839 1.48568 0.1423 6.268, copy)
 	ml maximize, difficult
+
+	di as error "converged = " e(converged)
 
 	estimates store m3
 
@@ -134,6 +142,8 @@ forvalues w = 1/6 {
 	    cluster(id) technique(nr) init(0.351 0.489 0.8839 1 1.48568 0.1423 6.268, copy)
 	ml maximize, difficult
 
+	di as error "converged = " e(converged)
+
 	estimates store m4
 
 	esttab m4 using "$stata_tables/ml_model_homogenous.rtf" , append ///
@@ -146,6 +156,9 @@ forvalues w = 1/6 {
 	    (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
 	    cluster(id) technique(nr) continue 
 	ml maximize, difficult
+
+	di as error "converged = " e(converged)
+
 	estimates store m4wave
 
     *------------------------------------------------------*
@@ -205,6 +218,8 @@ global ufunc "crra"
 
 		ml maximize, difficult tolerance(1e-04) ltolerance(0) nrtolerance(1e-05)
 		
+		di as error "converged = " e(converged)
+
 		estimates store m1hetero
 	
 		esttab m1hetero using "$stata_tables/ml_model_heterogenous.rtf" , replace ///
@@ -229,6 +244,8 @@ global ufunc "crra"
         cluster(id) technique(nr) continue
 	ml maximize, difficult		
 
+	di as error "converged = " e(converged)
+
 	estimates store m2hetero
 	
 	esttab m2hetero using "$stata_tables/ml_model_heterogenous.rtf" , append ///
@@ -246,6 +263,8 @@ ml model lf ml_rdu_discount_flex (r: choice $riskvars $timevars = $demogX) ///
     (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
     cluster(id) technique(nr) continue
 ml maximize, difficult
+
+di as error "converged = " e(converged)
 
 estimates store m2X 
 
@@ -270,6 +289,8 @@ test covid_scale_deaths covid_scale_deaths_sq, mtest(noadjust)
         (noiseRA: $hetero) (noiseDR: $hetero) if risk == 1 | time == 1, ///
         cluster(id) technique(nr) continue
 	ml maximize, difficult		
+
+	di as error "converged = " e(converged)
 
 	estimates store m3hetero
 	
@@ -304,6 +325,8 @@ test covid_scale_deaths covid_scale_deaths_sq, mtest(noadjust)
 		    }
 
 		ml maximize, difficult iterate(200) tolerance(1e-04) ltolerance(0) nrtolerance(1e-05)
+
+		di as error "converged = " e(converged)
 
 		estimates store m4hetero
 
