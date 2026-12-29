@@ -373,6 +373,23 @@ foreach i in `waves' {
 * before doing anything else with it.
 estimates restore mEHwave
 
+/* deltaE is an EFFECTIVE ANNUAL rate, so it looks enormous (about 90, i.e.
+   9,000% a year) even though the longest delay in the data is 98 days. It is
+   the compounded version of about 1.2% a day. Report it on scales that match
+   the experiment. This only re-expresses the estimate, it does not change it.
+    - rateE       continuously compounded annual rate, ln(1 + deltaE)
+    - dailyE      effective daily rate
+    - E7 to E98   discount factors of the exponential rule at 7, 42, 98 days
+    - H7 to H98   discount factors of the hyperbolic rule at the same delays */
+nlcom (rateE: ln(1 + [deltaE]_b[_cons]))                            ///
+      (dailyE: (1 + [deltaE]_b[_cons])^(1/365) - 1)                 ///
+      (E7:  (1 + [deltaE]_b[_cons])^(-7/365))                       ///
+      (E42: (1 + [deltaE]_b[_cons])^(-42/365))                      ///
+      (E98: (1 + [deltaE]_b[_cons])^(-98/365))                      ///
+      (H7:  1/(1 + [deltaH]_b[_cons]*7/365))                        ///
+      (H42: 1/(1 + [deltaH]_b[_cons]*42/365))                       ///
+      (H98: 1/(1 + [deltaH]_b[_cons]*98/365))
+
 *-------------------------------------------------------------------*
 *   Heterogeneous Model                                             *
 *-------------------------------------------------------------------*
