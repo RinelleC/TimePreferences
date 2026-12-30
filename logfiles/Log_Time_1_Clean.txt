@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_1_Clean.txt
   log type:  text
- opened on:  29 Dec 2026, 17:57:52
+ opened on:  30 Dec 2026, 07:41:34
 
 . 
 . *******************************************************************************
@@ -407,5 +407,5 @@ covid_scal~s |    103,360    .7219782    .1830147   .4625852          1
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_1_Clean.txt
   log type:  text
- closed on:  29 Dec 2026, 17:57:52
+ closed on:  30 Dec 2026, 07:41:35
 -----------------------------------------------------------------------------------------

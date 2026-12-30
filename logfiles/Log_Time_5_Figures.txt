@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_5_Figures.txt
   log type:  text
- opened on:  29 Dec 2026, 20:08:06
+ opened on:  30 Dec 2026, 16:15:03
 
 . 
 . *********************************************************************
@@ -303,10 +303,10 @@ file
 . 
 . * full graph
 . * Stata cannot shrink an axis below the range of the data, so the CIs are
-. * truncated to the 450-500 range plotted on the y-axis
-. generate double ci_lb_full = max(_ci_lb, 450)
+. * truncated to the 400-550 range plotted on the y-axis
+. generate double ci_lb_full = max(_ci_lb, 400)
 
-. generate double ci_ub_full = min(_ci_ub, 500)
+. generate double ci_ub_full = min(_ci_ub, 550)
 
 . 
 . twoway  (rcap ci_lb_full ci_ub_full wave if race == 0, lcolor(`c0'%50)) ///
@@ -324,7 +324,7 @@ file
 >                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
 > ", labgap(small)) ///
 >                 xtitle("") ///
->         ylabel(450(10)500, angle(horizontal) labgap(small)) yscale(range(450 500)) ///
+>         ylabel(400(25)550, angle(horizontal) labgap(small)) yscale(range(400 550)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
 >                 title("Discounting Behaviour by Ethnic Group" "Exponential Discounting"
 > , linegap(2) margin(medium) size(vlarge) color(black)) ///
@@ -371,6 +371,7 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Exponential.pn
 > 5) 
 
 . graph save "$explanatory/Race_Exponential_plain", replace 
+(file figures/explanatory/Race_Exponential_plain.gph not found)
 file figures/explanatory/Race_Exponential_plain.gph saved
 
 . 
@@ -426,7 +427,7 @@ file figures/explanatory/Race_Exponential_plain.gph saved
 >                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
 > ", labgap(small)) ///
 >                 xtitle("") ///
->         ylabel(450(10)500, angle(horizontal) labgap(small)) ///
+>         ylabel(400(25)550, angle(horizontal) labgap(small)) yscale(range(400 550)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
 >                 title("Discounting Behaviour by Ethnic Group" "Hyperbolic Discounting",
 >  linegap(2) margin(medium) size(vlarge) color(black)) ///
@@ -473,6 +474,7 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Hyperbolic.png
 > 5) 
 
 . graph save "$explanatory/Race_Hyperbolic_plain", replace 
+(file figures/explanatory/Race_Hyperbolic_plain.gph not found)
 file figures/explanatory/Race_Hyperbolic_plain.gph saved
 
 . 
@@ -528,7 +530,7 @@ file figures/explanatory/Race_Hyperbolic_plain.gph saved
 >                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
 > ", labgap(small)) ///
 >                 xtitle("") ///
->         ylabel(, angle(horizontal) labgap(small)) ///
+>         ylabel(400(25)550, angle(horizontal) labgap(small)) yscale(range(400 550)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
 >                 title("Discounting Behaviour by Ethnic Group" "QH Discounting", linegap
 > (2) margin(medium) size(vlarge) color(black)) ///
@@ -575,6 +577,7 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_QuasiHyperboli
 > 5) 
 
 . graph save "$explanatory/Race_QuasiHyperbolic_plain", replace 
+(file figures/explanatory/Race_QuasiHyperbolic_plain.gph not found)
 file figures/explanatory/Race_QuasiHyperbolic_plain.gph saved
 
 . 
@@ -599,7 +602,7 @@ file figures/explanatory/Race_QuasiHyperbolic_plain.gph saved
 . * Truncate the CIs for display only 
 . local ymax = 700
 
-. generate double ci_lb_plot = max(_ci_lb, 0)
+. generate double ci_lb_plot = max(_ci_lb, 400)
 
 . generate double ci_ub_plot = min(_ci_ub, `ymax')
 
@@ -630,7 +633,7 @@ file figures/explanatory/Race_QuasiHyperbolic_plain.gph saved
 >                 xlabel(1 "Wave 1" 2 "Wave 2" 3 "Wave 3" 4 "Wave 4" 5 "Wave 5" 6 "Wave 6
 > ", labgap(small)) ///
 >                 xtitle("") ///
->         ylabel(, angle(horizontal) labgap(small)) ///
+>         ylabel(400(25)550, angle(horizontal) labgap(small)) yscale(range(400 550)) ///
 >                 ytitle("Rand", orientation(horizontal) margin(r=3)) ///
 >                 title("Discounting Behaviour by Ethnic Group" "Weibull Discounting", li
 > negap(2) margin(medium) size(vlarge) color(black)) ///
@@ -677,6 +680,7 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/Race_Weibull.png sa
 > 5) 
 
 . graph save "$explanatory/Race_Weibull_plain", replace 
+(file figures/explanatory/Race_Weibull_plain.gph not found)
 file figures/explanatory/Race_Weibull_plain.gph saved
 
 . 
@@ -733,5 +737,5 @@ file /Volumes/RinellePhD/TimePreferences/figures/explanatory/RaceCombined.png sa
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_5_Figures.txt
   log type:  text
- closed on:  29 Dec 2026, 20:10:22
+ closed on:  30 Dec 2026, 16:17:15
 -----------------------------------------------------------------------------------------

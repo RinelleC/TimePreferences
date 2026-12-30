@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_2_Analysis.txt
   log type:  text
- opened on:  29 Dec 2026, 17:57:54
+ opened on:  30 Dec 2026, 07:41:37
 
 . 
 . *********************************************************************
@@ -4228,5 +4228,5 @@ Over:       wave
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_2_Analysis.txt
   log type:  text
- closed on:  29 Dec 2026, 19:20:45
+ closed on:  30 Dec 2026, 08:57:20
 -----------------------------------------------------------------------------------------

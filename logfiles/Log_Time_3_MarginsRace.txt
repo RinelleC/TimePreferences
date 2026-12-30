@@ -1,9 +1,8 @@
-----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
       name:  <unnamed>
-       log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_3_MarginsRace.t
-> xt
+       log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_3_MarginsRace.txt
   log type:  text
- opened on:   7 Oct 2026, 19:25:03
+ opened on:  30 Dec 2026, 12:25:22
 
 . 
 . *---------------------*
@@ -15,8 +14,7 @@
 (results m1hetero are active now)
 
 .         margins, over(race wave) ///
->                 expression(500*(1/((1+predict(equation(delta)))^(14/365)))) post
->  ///
+>                 expression(500*(1/((1+predict(equation(delta)))^(14/365)))) post ///
 >                 saving($explanatory/Race_Exponential, replace)
 
 Predictive margins                                     Number of obs = 102,600
@@ -25,52 +23,40 @@ Model VCE: Robust
 Expression: 500*(1/((1+predict(equation(delta)))^(14/365)))
 Over:       race wave
 
----------------------------------------------------------------------------------
-                |            Delta-method
-                |     Margin   std. err.      z    P>|z|     [95% conf. interval]
-----------------+----------------------------------------------------------------
-      race#wave |
-0. Black/Afr.. #|
-             1  |   473.0701   4.846904    97.60   0.000     463.5703    482.5698
-0. Black/Afr.. #|
-             2  |   479.0465   2.716047   176.38   0.000     473.7231    484.3698
-0. Black/Afr.. #|
-             3  |   478.2741   3.087964   154.88   0.000     472.2218    484.3264
-0. Black/Afr.. #|
-             4  |   483.7638    1.98045   244.27   0.000     479.8822    487.6454
-0. Black/Afr.. #|
-             5  |   475.6404   2.855415   166.57   0.000     470.0439    481.2369
-0. Black/Afr.. #|
-             6  |    471.468   7.501628    62.85   0.000     456.7651    486.1709
-1. Asian/Ind.. #|
-             1  |   487.1124   2.657064   183.33   0.000     481.9047    492.3202
-1. Asian/Ind.. #|
-             2  |   488.2648   5.331653    91.58   0.000      477.815    498.7147
-1. Asian/Ind.. #|
-             3  |   479.2518   2.650173   180.84   0.000     474.0576    484.4461
-1. Asian/Ind.. #|
-             4  |   479.9899   5.286021    90.80   0.000     469.6295    490.3503
-1. Asian/Ind.. #|
-             5  |   490.9672   5.361164    91.58   0.000     480.4596    501.4749
-1. Asian/Ind.. #|
-             6  |   495.4858   4.477251   110.67   0.000     486.7106    504.2611
- 2. Coloured#1  |   483.9515   3.699122   130.83   0.000     476.7014    491.2017
- 2. Coloured#2  |   486.0033   3.905177   124.45   0.000     478.3493    493.6573
- 2. Coloured#3  |    481.988   4.028392   119.65   0.000     474.0925    489.8835
- 2. Coloured#4  |   481.2901   3.364275   143.06   0.000     474.6962    487.8839
- 2. Coloured#5  |   483.7997   5.961958    81.15   0.000     472.1144    495.4849
- 2. Coloured#6  |   474.9754   4.129772   115.01   0.000     466.8812    483.0696
-    3. White#1  |   486.2108    1.75566   276.94   0.000     482.7698    489.6519
-    3. White#2  |   486.6664   2.101133   231.62   0.000     482.5483    490.7846
-    3. White#3  |   486.8946   1.883712   258.48   0.000     483.2026    490.5866
-    3. White#4  |   490.3185   1.833253   267.46   0.000     486.7253    493.9116
-    3. White#5  |   485.7848   2.214259   219.39   0.000     481.4449    490.1247
-    3. White#6  |   486.5118   3.052805   159.37   0.000     480.5284    492.4952
----------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+                    |            Delta-method
+                    |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+--------------------+----------------------------------------------------------------
+          race#wave |
+0. Black/African#1  |   473.0701   4.846904    97.60   0.000     463.5703    482.5698
+0. Black/African#2  |   479.0465   2.716047   176.38   0.000     473.7231    484.3698
+0. Black/African#3  |   478.2741   3.087964   154.88   0.000     472.2218    484.3264
+0. Black/African#4  |   483.7638    1.98045   244.27   0.000     479.8822    487.6454
+0. Black/African#5  |   475.6404   2.855415   166.57   0.000     470.0439    481.2369
+0. Black/African#6  |    471.468   7.501628    62.85   0.000     456.7651    486.1709
+ 1. Asian/Indian#1  |   487.1124   2.657064   183.33   0.000     481.9047    492.3202
+ 1. Asian/Indian#2  |   488.2648   5.331653    91.58   0.000      477.815    498.7147
+ 1. Asian/Indian#3  |   479.2518   2.650173   180.84   0.000     474.0576    484.4461
+ 1. Asian/Indian#4  |   479.9899   5.286021    90.80   0.000     469.6295    490.3503
+ 1. Asian/Indian#5  |   490.9672   5.361164    91.58   0.000     480.4596    501.4749
+ 1. Asian/Indian#6  |   495.4858   4.477251   110.67   0.000     486.7106    504.2611
+     2. Coloured#1  |   483.9515   3.699122   130.83   0.000     476.7014    491.2017
+     2. Coloured#2  |   486.0033   3.905177   124.45   0.000     478.3493    493.6573
+     2. Coloured#3  |    481.988   4.028392   119.65   0.000     474.0925    489.8835
+     2. Coloured#4  |   481.2901   3.364275   143.06   0.000     474.6962    487.8839
+     2. Coloured#5  |   483.7997   5.961958    81.15   0.000     472.1144    495.4849
+     2. Coloured#6  |   474.9754   4.129772   115.01   0.000     466.8812    483.0696
+        3. White#1  |   486.2108    1.75566   276.94   0.000     482.7698    489.6519
+        3. White#2  |   486.6664   2.101133   231.62   0.000     482.5483    490.7846
+        3. White#3  |   486.8946   1.883712   258.48   0.000     483.2026    490.5866
+        3. White#4  |   490.3185   1.833253   267.46   0.000     486.7253    493.9116
+        3. White#5  |   485.7848   2.214259   219.39   0.000     481.4449    490.1247
+        3. White#6  |   486.5118   3.052805   159.37   0.000     480.5284    492.4952
+-------------------------------------------------------------------------------------
 
 . 
-.         * Test whether the margins for race differs between two waves under Expo
-> nential 
+.         * Test whether the margins for race differs between two waves under Exponential
+>  
 .         * Race = 0 (Black) [Exp]
 .         forvalues w1 = 1/5 {
   2.                 local w2start = `w1' + 1
@@ -404,12 +390,68 @@ Over:       race wave
          Prob > chi2 =    0.8473
 
 . 
-.         * Test whether the margins differ between race groups within each wave u
-> nder Exponential
+.         * Joint test: is each race group's margin stable across all six waves? [Exp]
+.         forvalues r = 0/3 {
+  2.                 di as text _n "Race `r': joint test of equality across all six waves
+>  [Exp]"
+  3.                 test (`r'.race#1.wave == `r'.race#2.wave) ///
+>                          (`r'.race#1.wave == `r'.race#3.wave) ///
+>                          (`r'.race#1.wave == `r'.race#4.wave) ///
+>                          (`r'.race#1.wave == `r'.race#5.wave) ///
+>                          (`r'.race#1.wave == `r'.race#6.wave)
+  4.                 }
+
+Race 0: joint test of equality across all six waves [Exp]
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+ ( 2)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+ ( 3)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+ ( 4)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+ ( 5)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  5) =   10.24
+         Prob > chi2 =    0.0687
+
+Race 1: joint test of equality across all six waves [Exp]
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+ ( 2)  1.race#1bn.wave - 1.race#3.wave = 0
+ ( 3)  1.race#1bn.wave - 1.race#4.wave = 0
+ ( 4)  1.race#1bn.wave - 1.race#5.wave = 0
+ ( 5)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  5) =   13.17
+         Prob > chi2 =    0.0219
+
+Race 2: joint test of equality across all six waves [Exp]
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+ ( 2)  2.race#1bn.wave - 2.race#3.wave = 0
+ ( 3)  2.race#1bn.wave - 2.race#4.wave = 0
+ ( 4)  2.race#1bn.wave - 2.race#5.wave = 0
+ ( 5)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  5) =    4.52
+         Prob > chi2 =    0.4772
+
+Race 3: joint test of equality across all six waves [Exp]
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+ ( 2)  3.race#1bn.wave - 3.race#3.wave = 0
+ ( 3)  3.race#1bn.wave - 3.race#4.wave = 0
+ ( 4)  3.race#1bn.wave - 3.race#5.wave = 0
+ ( 5)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  5) =    4.01
+         Prob > chi2 =    0.5477
+
+. 
+.         * Test whether the margins differ between race groups within each wave under Ex
+> ponential
 .         forvalues w = 1/6 {
   2.                 * Joint test: all four race groups equal in wave `w' [Exp]
-.                 di as text _n "Wave `w': joint test of equality across race grou
-> ps [Exp]"
+.                 di as text _n "Wave `w': joint test of equality across race groups [Exp
+> ]"
   3.                 test (0.race#`w'.wave == 1.race#`w'.wave) ///
 >                          (0.race#`w'.wave == 2.race#`w'.wave) ///
 >                          (0.race#`w'.wave == 3.race#`w'.wave)
@@ -669,8 +711,2099 @@ Wave 6: joint test of equality across race groups [Exp]
 .         estimates restore m2hetero
 (results m2hetero are active now)
 
-.         asdoc margins, over(race wave) expression(600*`beta'*(1/((1+predict(equa
-> tion(delta)))^(14/365)))) ///
->                 append save($stata_tables/Racial_Groups) label dec(0) ///
->                 title(Quasi-Hyperbolic - PV for R500 and 14 days) ///
+.         di as text _n "Quasi-Hyperbolic - PV for R500 and 14 days"
+
+Quasi-Hyperbolic - PV for R500 and 14 days
+
+.         margins, over(race wave) expression(500*`beta'*(1/((1+predict(equation(delta)))
+> ^(14/365)))) ///
 >                 saving($explanatory/Race_QuasiHyperbolic, replace) post
+
+Predictive margins                                     Number of obs = 102,600
+Model VCE: Robust
+
+Expression: 500*(predict(equation(beta)))*(1/((1+predict(equation(delta)))^(14/365)))
+Over:       race wave
+
+-------------------------------------------------------------------------------------
+                    |            Delta-method
+                    |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+--------------------+----------------------------------------------------------------
+          race#wave |
+0. Black/African#1  |   467.9996   8.397814    55.73   0.000     451.5402     484.459
+0. Black/African#2  |   473.1224   5.599179    84.50   0.000     462.1482    484.0966
+0. Black/African#3  |   466.4199   8.174425    57.06   0.000     450.3983    482.4415
+0. Black/African#4  |   477.3477   6.222151    76.72   0.000     465.1525    489.5429
+0. Black/African#5  |   477.3945   6.999883    68.20   0.000      463.675     491.114
+0. Black/African#6  |   455.0285   9.530447    47.74   0.000     436.3491    473.7078
+ 1. Asian/Indian#1  |   511.3365   5.571916    91.77   0.000     500.4157    522.2572
+ 1. Asian/Indian#2  |    495.244   12.42005    39.87   0.000     470.9011    519.5868
+ 1. Asian/Indian#3  |    461.663   6.604633    69.90   0.000     448.7181    474.6078
+ 1. Asian/Indian#4  |   477.6862   11.24338    42.49   0.000     455.6496    499.7228
+ 1. Asian/Indian#5  |   500.7151   15.11637    33.12   0.000     471.0875    530.3426
+ 1. Asian/Indian#6  |    485.654   13.94535    34.83   0.000     458.3216    512.9864
+     2. Coloured#1  |   482.6518   11.30961    42.68   0.000     460.4853    504.8182
+     2. Coloured#2  |   503.2476   11.10529    45.32   0.000     481.4816    525.0136
+     2. Coloured#3  |   480.4446   12.69943    37.83   0.000     455.5542    505.3351
+     2. Coloured#4  |   495.8784   11.42228    43.41   0.000     473.4912    518.2657
+     2. Coloured#5  |   473.8569   22.77326    20.81   0.000     429.2221    518.4916
+     2. Coloured#6  |   477.0503   8.632992    55.26   0.000       460.13    493.9707
+        3. White#1  |   487.7058   5.673414    85.96   0.000     476.5861    498.8254
+        3. White#2  |   500.8743   7.443279    67.29   0.000     486.2858    515.4629
+        3. White#3  |   487.9216   5.189166    94.03   0.000      477.751    498.0922
+        3. White#4  |   493.6684   5.193925    95.05   0.000     483.4885    503.8483
+        3. White#5  |   490.1442   6.155872    79.62   0.000     478.0789    502.2095
+        3. White#6  |   497.1007   7.943528    62.58   0.000     481.5317    512.6698
+-------------------------------------------------------------------------------------
+
+. 
+.         * Test whether the margins for race differs between two waves under QH 
+.         * Race = 0 (Black) [QH]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 0.race#`w1'.wave == 0.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+
+           chi2(  1) =    0.26
+         Prob > chi2 =    0.6085
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8917
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3681
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.75
+         Prob > chi2 =    0.3859
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    1.07
+         Prob > chi2 =    0.3009
+
+ ( 1)  0bn.race#2.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.46
+         Prob > chi2 =    0.4967
+
+ ( 1)  0bn.race#2.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    0.26
+         Prob > chi2 =    0.6114
+
+ ( 1)  0bn.race#2.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.23
+         Prob > chi2 =    0.6306
+
+ ( 1)  0bn.race#2.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    2.77
+         Prob > chi2 =    0.0960
+
+ ( 1)  0bn.race#3.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    1.14
+         Prob > chi2 =    0.2864
+
+ ( 1)  0bn.race#3.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    1.05
+         Prob > chi2 =    0.3046
+
+ ( 1)  0bn.race#3.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.83
+         Prob > chi2 =    0.3619
+
+ ( 1)  0bn.race#4.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9960
+
+ ( 1)  0bn.race#4.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    3.92
+         Prob > chi2 =    0.0477
+
+ ( 1)  0bn.race#5.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    3.61
+         Prob > chi2 =    0.0573
+
+.         * Race = 1 (Asian/Indian) [QH]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 1.race#`w1'.wave == 1.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    1.39
+         Prob > chi2 =    0.2381
+
+ ( 1)  1.race#1bn.wave - 1.race#3.wave = 0
+
+           chi2(  1) =   33.16
+         Prob > chi2 =    0.0000
+
+ ( 1)  1.race#1bn.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    7.19
+         Prob > chi2 =    0.0073
+
+ ( 1)  1.race#1bn.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    0.44
+         Prob > chi2 =    0.5085
+
+ ( 1)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    2.94
+         Prob > chi2 =    0.0865
+
+ ( 1)  1.race#2.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    5.77
+         Prob > chi2 =    0.0163
+
+ ( 1)  1.race#2.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    1.10
+         Prob > chi2 =    0.2940
+
+ ( 1)  1.race#2.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7792
+
+ ( 1)  1.race#2.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.26
+         Prob > chi2 =    0.6077
+
+ ( 1)  1.race#3.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    1.54
+         Prob > chi2 =    0.2146
+
+ ( 1)  1.race#3.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    5.54
+         Prob > chi2 =    0.0186
+
+ ( 1)  1.race#3.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    2.45
+         Prob > chi2 =    0.1175
+
+ ( 1)  1.race#4.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    1.50
+         Prob > chi2 =    0.2201
+
+ ( 1)  1.race#4.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.20
+         Prob > chi2 =    0.6538
+
+ ( 1)  1.race#5.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.54
+         Prob > chi2 =    0.4631
+
+.         * Race = 2 (Coloured) [QH]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 2.race#`w1'.wave == 2.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    1.70
+         Prob > chi2 =    0.1925
+
+ ( 1)  2.race#1bn.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8966
+
+ ( 1)  2.race#1bn.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.68
+         Prob > chi2 =    0.4095
+
+ ( 1)  2.race#1bn.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.12
+         Prob > chi2 =    0.7291
+
+ ( 1)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.16
+         Prob > chi2 =    0.6922
+
+ ( 1)  2.race#2.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    1.83
+         Prob > chi2 =    0.1756
+
+ ( 1)  2.race#2.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.21
+         Prob > chi2 =    0.6448
+
+ ( 1)  2.race#2.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    1.35
+         Prob > chi2 =    0.2455
+
+ ( 1)  2.race#2.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    3.45
+         Prob > chi2 =    0.0632
+
+ ( 1)  2.race#3.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3680
+
+ ( 1)  2.race#3.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.06
+         Prob > chi2 =    0.8002
+
+ ( 1)  2.race#3.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.05
+         Prob > chi2 =    0.8242
+
+ ( 1)  2.race#4.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.75
+         Prob > chi2 =    0.3875
+
+ ( 1)  2.race#4.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    1.72
+         Prob > chi2 =    0.1898
+
+ ( 1)  2.race#5.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8955
+
+.         * Race = 3 (White) [QH]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 3.race#`w1'.wave == 3.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    1.95
+         Prob > chi2 =    0.1629
+
+ ( 1)  3.race#1bn.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9776
+
+ ( 1)  3.race#1bn.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.60
+         Prob > chi2 =    0.4392
+
+ ( 1)  3.race#1bn.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7720
+
+ ( 1)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.92
+         Prob > chi2 =    0.3370
+
+ ( 1)  3.race#2.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    2.04
+         Prob > chi2 =    0.1537
+
+ ( 1)  3.race#2.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.62
+         Prob > chi2 =    0.4307
+
+ ( 1)  3.race#2.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    1.24
+         Prob > chi2 =    0.2656
+
+ ( 1)  3.race#2.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.12
+         Prob > chi2 =    0.7273
+
+ ( 1)  3.race#3.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.62
+         Prob > chi2 =    0.4321
+
+ ( 1)  3.race#3.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7827
+
+ ( 1)  3.race#3.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.92
+         Prob > chi2 =    0.3365
+
+ ( 1)  3.race#4.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.19
+         Prob > chi2 =    0.6639
+
+ ( 1)  3.race#4.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7192
+
+ ( 1)  3.race#5.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.48
+         Prob > chi2 =    0.4882
+
+. 
+.         * Joint test: is each race group's margin stable across all six waves? [QH]
+.         forvalues r = 0/3 {
+  2.                 di as text _n "Race `r': joint test of equality across all six waves
+>  [QH]"
+  3.                 test (`r'.race#1.wave == `r'.race#2.wave) ///
+>                          (`r'.race#1.wave == `r'.race#3.wave) ///
+>                          (`r'.race#1.wave == `r'.race#4.wave) ///
+>                          (`r'.race#1.wave == `r'.race#5.wave) ///
+>                          (`r'.race#1.wave == `r'.race#6.wave)
+  4.                 }
+
+Race 0: joint test of equality across all six waves [QH]
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+ ( 2)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+ ( 3)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+ ( 4)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+ ( 5)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  5) =    5.30
+         Prob > chi2 =    0.3798
+
+Race 1: joint test of equality across all six waves [QH]
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+ ( 2)  1.race#1bn.wave - 1.race#3.wave = 0
+ ( 3)  1.race#1bn.wave - 1.race#4.wave = 0
+ ( 4)  1.race#1bn.wave - 1.race#5.wave = 0
+ ( 5)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  5) =   34.87
+         Prob > chi2 =    0.0000
+
+Race 2: joint test of equality across all six waves [QH]
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+ ( 2)  2.race#1bn.wave - 2.race#3.wave = 0
+ ( 3)  2.race#1bn.wave - 2.race#4.wave = 0
+ ( 4)  2.race#1bn.wave - 2.race#5.wave = 0
+ ( 5)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  5) =    4.77
+         Prob > chi2 =    0.4445
+
+Race 3: joint test of equality across all six waves [QH]
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+ ( 2)  3.race#1bn.wave - 3.race#3.wave = 0
+ ( 3)  3.race#1bn.wave - 3.race#4.wave = 0
+ ( 4)  3.race#1bn.wave - 3.race#5.wave = 0
+ ( 5)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  5) =    3.17
+         Prob > chi2 =    0.6738
+
+. 
+.         * Test whether the margins differ between race groups within each wave under QH
+.         forvalues w = 1/6 {
+  2.                 * Joint test: all four race groups equal in wave `w' [QH]
+.                 di as text _n "Wave `w': joint test of equality across race groups [QH]
+> "
+  3.                 test (0.race#`w'.wave == 1.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 2.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 3.race#`w'.wave)
+  4. 
+.                 * Pairwise tests between race groups in wave `w' [QH]
+.                 forvalues r1 = 0/2 {
+  5.                         local r2start = `r1' + 1
+  6.                         forvalues r2 = `r2start'/3 {
+  7.                                 test `r1'.race#`w'.wave == `r2'.race#`w'.wave
+  8.                                 }
+  9.                         }
+ 10.                 }
+
+Wave 1: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+ ( 2)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+ ( 3)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  3) =   22.14
+         Prob > chi2 =    0.0001
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+
+           chi2(  1) =   19.27
+         Prob > chi2 =    0.0000
+
+ ( 1)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    1.06
+         Prob > chi2 =    0.3035
+
+ ( 1)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    3.84
+         Prob > chi2 =    0.0501
+
+ ( 1)  1.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    5.30
+         Prob > chi2 =    0.0213
+
+ ( 1)  1.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    8.18
+         Prob > chi2 =    0.0042
+
+ ( 1)  2.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    0.16
+         Prob > chi2 =    0.6896
+
+Wave 2: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+ ( 2)  0bn.race#2.wave - 2.race#2.wave = 0
+ ( 3)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  3) =   11.89
+         Prob > chi2 =    0.0078
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    2.61
+         Prob > chi2 =    0.1060
+
+ ( 1)  0bn.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    5.89
+         Prob > chi2 =    0.0153
+
+ ( 1)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    8.92
+         Prob > chi2 =    0.0028
+
+ ( 1)  1.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    0.23
+         Prob > chi2 =    0.6324
+
+ ( 1)  1.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.15
+         Prob > chi2 =    0.6969
+
+ ( 1)  2.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.03
+         Prob > chi2 =    0.8547
+
+Wave 3: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+ ( 2)  0bn.race#3.wave - 2.race#3.wave = 0
+ ( 3)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  3) =   11.34
+         Prob > chi2 =    0.0100
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    0.21
+         Prob > chi2 =    0.6445
+
+ ( 1)  0bn.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.84
+         Prob > chi2 =    0.3604
+
+ ( 1)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    4.91
+         Prob > chi2 =    0.0266
+
+ ( 1)  1.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    1.74
+         Prob > chi2 =    0.1865
+
+ ( 1)  1.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    9.79
+         Prob > chi2 =    0.0018
+
+ ( 1)  2.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.29
+         Prob > chi2 =    0.5899
+
+Wave 4: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+ ( 2)  0bn.race#4.wave - 2.race#4.wave = 0
+ ( 3)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  3) =    5.43
+         Prob > chi2 =    0.1427
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9790
+
+ ( 1)  0bn.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    2.06
+         Prob > chi2 =    0.1508
+
+ ( 1)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    4.04
+         Prob > chi2 =    0.0444
+
+ ( 1)  1.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    1.28
+         Prob > chi2 =    0.2586
+
+ ( 1)  1.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    1.68
+         Prob > chi2 =    0.1944
+
+ ( 1)  2.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.03
+         Prob > chi2 =    0.8607
+
+Wave 5: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+ ( 2)  0bn.race#5.wave - 2.race#5.wave = 0
+ ( 3)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  3) =    3.19
+         Prob > chi2 =    0.3634
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    1.95
+         Prob > chi2 =    0.1630
+
+ ( 1)  0bn.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8821
+
+ ( 1)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    1.89
+         Prob > chi2 =    0.1689
+
+ ( 1)  1.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.97
+         Prob > chi2 =    0.3251
+
+ ( 1)  1.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.42
+         Prob > chi2 =    0.5165
+
+ ( 1)  2.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.48
+         Prob > chi2 =    0.4894
+
+Wave 6: joint test of equality across race groups [QH]
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+ ( 2)  0bn.race#6.wave - 2.race#6.wave = 0
+ ( 3)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  3) =   12.53
+         Prob > chi2 =    0.0058
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    3.31
+         Prob > chi2 =    0.0689
+
+ ( 1)  0bn.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    2.91
+         Prob > chi2 =    0.0883
+
+ ( 1)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =   11.79
+         Prob > chi2 =    0.0006
+
+ ( 1)  1.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.28
+         Prob > chi2 =    0.5936
+
+ ( 1)  1.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.45
+         Prob > chi2 =    0.5005
+
+ ( 1)  2.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    2.97
+         Prob > chi2 =    0.0848
+
+. 
+. *---------------------*
+. *  Hyperbolic         *
+. *---------------------*
+. 
+.         * R500 in 14 days 
+.         estimates restore m3hetero
+(results m3hetero are active now)
+
+.         di as text _n "Hyperbolic - PV for R500 and 14 days"
+
+Hyperbolic - PV for R500 and 14 days
+
+.         margins, over(race wave) expression(500*(1/(1+predict(equation(delta))*(14/365)
+> ))) ///
+>                 saving($explanatory/Race_Hyperbolic, replace) post
+
+Predictive margins                                     Number of obs = 102,600
+Model VCE: Robust
+
+Expression: 500*(1/(1+predict(equation(delta))*(14/365)))
+Over:       race wave
+
+-------------------------------------------------------------------------------------
+                    |            Delta-method
+                    |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+--------------------+----------------------------------------------------------------
+          race#wave |
+0. Black/African#1  |   468.4918   6.492158    72.16   0.000     455.7674    481.2162
+0. Black/African#2  |   475.7169   3.042953   156.33   0.000     469.7528     481.681
+0. Black/African#3  |   474.3874   4.135732   114.70   0.000     466.2815    482.4933
+0. Black/African#4  |   481.5857   2.470051   194.97   0.000     476.7445     486.427
+0. Black/African#5  |   471.8314   3.629006   130.02   0.000     464.7187    478.9441
+0. Black/African#6  |   465.0331   7.440581    62.50   0.000     450.4499    479.6164
+ 1. Asian/Indian#1  |   485.5999   3.418851   142.04   0.000     478.8991    492.3007
+ 1. Asian/Indian#2  |    487.264   5.404499    90.16   0.000     476.6714    497.8567
+ 1. Asian/Indian#3  |   475.2032    3.58772   132.45   0.000     468.1714     482.235
+ 1. Asian/Indian#4  |   476.6242   6.485693    73.49   0.000     463.9125    489.3359
+ 1. Asian/Indian#5  |   490.2246   6.009727    81.57   0.000     478.4458    502.0035
+ 1. Asian/Indian#6  |   492.6584    3.54481   138.98   0.000     485.7107    499.6061
+     2. Coloured#1  |   482.1227   4.550045   105.96   0.000     473.2047    491.0406
+     2. Coloured#2  |    484.918   4.651838   104.24   0.000     475.8006    494.0354
+     2. Coloured#3  |   480.8098   5.235028    91.84   0.000     470.5493    491.0703
+     2. Coloured#4  |   478.9054   4.154926   115.26   0.000     470.7619    487.0489
+     2. Coloured#5  |   481.7727     7.3326    65.70   0.000     467.4011    496.1444
+     2. Coloured#6  |   470.3088   5.103078    92.16   0.000     460.3069    480.3106
+        3. White#1  |   485.2831   2.054423   236.21   0.000     481.2565    489.3097
+        3. White#2  |   485.6388   2.517728   192.89   0.000     480.7042    490.5735
+        3. White#3  |   485.6077   2.157988   225.03   0.000     481.3781    489.8372
+        3. White#4  |   489.7761   2.070017   236.60   0.000     485.7189    493.8332
+        3. White#5  |   484.3316   2.591522   186.89   0.000     479.2523    489.4109
+        3. White#6  |   486.3027   3.503228   138.82   0.000     479.4365    493.1689
+-------------------------------------------------------------------------------------
+
+. 
+.         * Test whether the margins for race differs between two waves under Hyperbolic 
+.         * Race = 0 (Black) [H]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 0.race#`w1'.wave == 0.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+
+           chi2(  1) =    1.13
+         Prob > chi2 =    0.2868
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.64
+         Prob > chi2 =    0.4228
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    3.83
+         Prob > chi2 =    0.0503
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.22
+         Prob > chi2 =    0.6361
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7149
+
+ ( 1)  0bn.race#2.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.07
+         Prob > chi2 =    0.7875
+
+ ( 1)  0bn.race#2.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    2.45
+         Prob > chi2 =    0.1174
+
+ ( 1)  0bn.race#2.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.75
+         Prob > chi2 =    0.3866
+
+ ( 1)  0bn.race#2.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    1.85
+         Prob > chi2 =    0.1741
+
+ ( 1)  0bn.race#3.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    2.39
+         Prob > chi2 =    0.1225
+
+ ( 1)  0bn.race#3.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.24
+         Prob > chi2 =    0.6253
+
+ ( 1)  0bn.race#3.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    1.25
+         Prob > chi2 =    0.2637
+
+ ( 1)  0bn.race#4.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    5.36
+         Prob > chi2 =    0.0206
+
+ ( 1)  0bn.race#4.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    4.66
+         Prob > chi2 =    0.0308
+
+ ( 1)  0bn.race#5.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.69
+         Prob > chi2 =    0.4046
+
+.         * Race = 1 (Asian/Indian) [H]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 1.race#`w1'.wave == 1.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    0.07
+         Prob > chi2 =    0.7925
+
+ ( 1)  1.race#1bn.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    4.52
+         Prob > chi2 =    0.0335
+
+ ( 1)  1.race#1bn.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    1.52
+         Prob > chi2 =    0.2179
+
+ ( 1)  1.race#1bn.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    0.45
+         Prob > chi2 =    0.5034
+
+ ( 1)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    2.06
+         Prob > chi2 =    0.1513
+
+ ( 1)  1.race#2.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    3.58
+         Prob > chi2 =    0.0583
+
+ ( 1)  1.race#2.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    1.61
+         Prob > chi2 =    0.2040
+
+ ( 1)  1.race#2.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7144
+
+ ( 1)  1.race#2.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.70
+         Prob > chi2 =    0.4011
+
+ ( 1)  1.race#3.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.04
+         Prob > chi2 =    0.8470
+
+ ( 1)  1.race#3.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    4.63
+         Prob > chi2 =    0.0313
+
+ ( 1)  1.race#3.wave - 1.race#6.wave = 0
+
+           chi2(  1) =   11.95
+         Prob > chi2 =    0.0005
+
+ ( 1)  1.race#4.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    2.38
+         Prob > chi2 =    0.1231
+
+ ( 1)  1.race#4.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    4.70
+         Prob > chi2 =    0.0301
+
+ ( 1)  1.race#5.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.12
+         Prob > chi2 =    0.7271
+
+.         * Race = 2 (Coloured) [H]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 2.race#`w1'.wave == 2.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    0.19
+         Prob > chi2 =    0.6638
+
+ ( 1)  2.race#1bn.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.04
+         Prob > chi2 =    0.8477
+
+ ( 1)  2.race#1bn.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.28
+         Prob > chi2 =    0.5958
+
+ ( 1)  2.race#1bn.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9673
+
+ ( 1)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    3.12
+         Prob > chi2 =    0.0771
+
+ ( 1)  2.race#2.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.35
+         Prob > chi2 =    0.5538
+
+ ( 1)  2.race#2.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.95
+         Prob > chi2 =    0.3296
+
+ ( 1)  2.race#2.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7149
+
+ ( 1)  2.race#2.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    4.59
+         Prob > chi2 =    0.0321
+
+ ( 1)  2.race#3.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7713
+
+ ( 1)  2.race#3.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9140
+
+ ( 1)  2.race#3.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    2.15
+         Prob > chi2 =    0.1423
+
+ ( 1)  2.race#4.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.12
+         Prob > chi2 =    0.7307
+
+ ( 1)  2.race#4.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    1.80
+         Prob > chi2 =    0.1798
+
+ ( 1)  2.race#5.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    1.70
+         Prob > chi2 =    0.1921
+
+.         * Race = 3 (White) [H]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 3.race#`w1'.wave == 3.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9114
+
+ ( 1)  3.race#1bn.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9115
+
+ ( 1)  3.race#1bn.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    2.47
+         Prob > chi2 =    0.1161
+
+ ( 1)  3.race#1bn.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.09
+         Prob > chi2 =    0.7706
+
+ ( 1)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.06
+         Prob > chi2 =    0.8004
+
+ ( 1)  3.race#2.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9923
+
+ ( 1)  3.race#2.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    1.68
+         Prob > chi2 =    0.1953
+
+ ( 1)  3.race#2.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7138
+
+ ( 1)  3.race#2.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8762
+
+ ( 1)  3.race#3.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    2.04
+         Prob > chi2 =    0.1529
+
+ ( 1)  3.race#3.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.15
+         Prob > chi2 =    0.7005
+
+ ( 1)  3.race#3.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.03
+         Prob > chi2 =    0.8638
+
+ ( 1)  3.race#4.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    2.80
+         Prob > chi2 =    0.0945
+
+ ( 1)  3.race#4.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.76
+         Prob > chi2 =    0.3842
+
+ ( 1)  3.race#5.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.21
+         Prob > chi2 =    0.6481
+
+. 
+.         * Joint test: is each race group's margin stable across all six waves? [H]
+.         forvalues r = 0/3 {
+  2.                 di as text _n "Race `r': joint test of equality across all six waves
+>  [H]"
+  3.                 test (`r'.race#1.wave == `r'.race#2.wave) ///
+>                          (`r'.race#1.wave == `r'.race#3.wave) ///
+>                          (`r'.race#1.wave == `r'.race#4.wave) ///
+>                          (`r'.race#1.wave == `r'.race#5.wave) ///
+>                          (`r'.race#1.wave == `r'.race#6.wave)
+  4.                 }
+
+Race 0: joint test of equality across all six waves [H]
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+ ( 2)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+ ( 3)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+ ( 4)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+ ( 5)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  5) =   10.66
+         Prob > chi2 =    0.0585
+
+Race 1: joint test of equality across all six waves [H]
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+ ( 2)  1.race#1bn.wave - 1.race#3.wave = 0
+ ( 3)  1.race#1bn.wave - 1.race#4.wave = 0
+ ( 4)  1.race#1bn.wave - 1.race#5.wave = 0
+ ( 5)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  5) =   14.77
+         Prob > chi2 =    0.0114
+
+Race 2: joint test of equality across all six waves [H]
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+ ( 2)  2.race#1bn.wave - 2.race#3.wave = 0
+ ( 3)  2.race#1bn.wave - 2.race#4.wave = 0
+ ( 4)  2.race#1bn.wave - 2.race#5.wave = 0
+ ( 5)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  5) =    5.27
+         Prob > chi2 =    0.3840
+
+Race 3: joint test of equality across all six waves [H]
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+ ( 2)  3.race#1bn.wave - 3.race#3.wave = 0
+ ( 3)  3.race#1bn.wave - 3.race#4.wave = 0
+ ( 4)  3.race#1bn.wave - 3.race#5.wave = 0
+ ( 5)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  5) =    4.00
+         Prob > chi2 =    0.5501
+
+. 
+.         * Test whether the margins differ between race groups within each wave under Hy
+> perbolic
+.         forvalues w = 1/6 {
+  2.                 * Joint test: all four race groups equal in wave `w' [HYP]
+.                 di as text _n "Wave `w': joint test of equality across race groups [HYP
+> ]"
+  3.                 test (0.race#`w'.wave == 1.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 2.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 3.race#`w'.wave)
+  4. 
+.                 * Pairwise tests between race groups in wave `w' [HYP]
+.                 forvalues r1 = 0/2 {
+  5.                         local r2start = `r1' + 1
+  6.                         forvalues r2 = `r2start'/3 {
+  7.                                 test `r1'.race#`w'.wave == `r2'.race#`w'.wave
+  8.                                 }
+  9.                         }
+ 10.                 }
+
+Wave 1: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+ ( 2)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+ ( 3)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  3) =    6.60
+         Prob > chi2 =    0.0857
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+
+           chi2(  1) =    5.65
+         Prob > chi2 =    0.0174
+
+ ( 1)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    3.18
+         Prob > chi2 =    0.0748
+
+ ( 1)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    6.25
+         Prob > chi2 =    0.0124
+
+ ( 1)  1.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    0.39
+         Prob > chi2 =    0.5341
+
+ ( 1)  1.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9355
+
+ ( 1)  2.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    0.40
+         Prob > chi2 =    0.5252
+
+Wave 2: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+ ( 2)  0bn.race#2.wave - 2.race#2.wave = 0
+ ( 3)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  3) =    7.94
+         Prob > chi2 =    0.0472
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    3.76
+         Prob > chi2 =    0.0526
+
+ ( 1)  0bn.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    2.76
+         Prob > chi2 =    0.0965
+
+ ( 1)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    6.38
+         Prob > chi2 =    0.0115
+
+ ( 1)  1.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    0.11
+         Prob > chi2 =    0.7404
+
+ ( 1)  1.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7837
+
+ ( 1)  2.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8896
+
+Wave 3: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+ ( 2)  0bn.race#3.wave - 2.race#3.wave = 0
+ ( 3)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  3) =    9.71
+         Prob > chi2 =    0.0212
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8769
+
+ ( 1)  0bn.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.98
+         Prob > chi2 =    0.3223
+
+ ( 1)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    6.03
+         Prob > chi2 =    0.0141
+
+ ( 1)  1.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3668
+
+ ( 1)  1.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    6.32
+         Prob > chi2 =    0.0120
+
+ ( 1)  2.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.73
+         Prob > chi2 =    0.3932
+
+Wave 4: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+ ( 2)  0bn.race#4.wave - 2.race#4.wave = 0
+ ( 3)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  3) =   11.57
+         Prob > chi2 =    0.0090
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.52
+         Prob > chi2 =    0.4714
+
+ ( 1)  0bn.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.32
+         Prob > chi2 =    0.5696
+
+ ( 1)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    6.83
+         Prob > chi2 =    0.0090
+
+ ( 1)  1.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.09
+         Prob > chi2 =    0.7665
+
+ ( 1)  1.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    3.81
+         Prob > chi2 =    0.0510
+
+ ( 1)  2.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    5.66
+         Prob > chi2 =    0.0174
+
+Wave 5: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+ ( 2)  0bn.race#5.wave - 2.race#5.wave = 0
+ ( 3)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  3) =   10.69
+         Prob > chi2 =    0.0135
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    6.85
+         Prob > chi2 =    0.0089
+
+ ( 1)  0bn.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    1.52
+         Prob > chi2 =    0.2183
+
+ ( 1)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    8.26
+         Prob > chi2 =    0.0041
+
+ ( 1)  1.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.79
+         Prob > chi2 =    0.3737
+
+ ( 1)  1.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3668
+
+ ( 1)  2.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.11
+         Prob > chi2 =    0.7414
+
+Wave 6: joint test of equality across race groups [HYP]
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+ ( 2)  0bn.race#6.wave - 2.race#6.wave = 0
+ ( 3)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  3) =   19.83
+         Prob > chi2 =    0.0002
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+
+           chi2(  1) =   10.77
+         Prob > chi2 =    0.0010
+
+ ( 1)  0bn.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.34
+         Prob > chi2 =    0.5595
+
+ ( 1)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    6.42
+         Prob > chi2 =    0.0113
+
+ ( 1)  1.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =   13.35
+         Prob > chi2 =    0.0003
+
+ ( 1)  1.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    1.82
+         Prob > chi2 =    0.1778
+
+ ( 1)  2.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    7.47
+         Prob > chi2 =    0.0063
+
+. 
+. *---------------------*
+. *  Weibull            *
+. *---------------------*
+. 
+.         local beta "(predict(equation(beta)))"
+
+. 
+.         * R500 in 14 days 
+.         estimates restore m4hetero
+(results m4hetero are active now)
+
+.         di as text _n "Weibull - PV for R500 and 14 days"
+
+Weibull - PV for R500 and 14 days
+
+.         margins, over(race wave) expression(500*exp(-predict(equation(delta))*((14/365)
+> ^(1/`beta')))) ///
+>                 saving($explanatory/Race_Weibull, replace) post
+
+Predictive margins                                     Number of obs = 102,600
+Model VCE: Robust
+
+Expression: 500*exp(-predict(equation(delta))*((14/365)^(1/(predict(equation(beta))))))
+Over:       race wave
+
+-------------------------------------------------------------------------------------
+                    |            Delta-method
+                    |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+--------------------+----------------------------------------------------------------
+          race#wave |
+0. Black/African#1  |   450.4334   25.85118    17.42   0.000      399.766    501.1008
+0. Black/African#2  |   464.0012   8.315739    55.80   0.000     447.7027    480.2998
+0. Black/African#3  |   455.7413   14.57396    31.27   0.000     427.1768    484.3057
+0. Black/African#4  |   480.8195   5.407834    88.91   0.000     470.2204    491.4187
+0. Black/African#5  |   465.0429   11.64212    39.94   0.000     442.2247     487.861
+0. Black/African#6  |   458.5634   12.09989    37.90   0.000     434.8481    482.2787
+ 1. Asian/Indian#1  |   476.8251   34.37529    13.87   0.000     409.4508    544.1994
+ 1. Asian/Indian#2  |   477.6461   12.16606    39.26   0.000     453.8011    501.4911
+ 1. Asian/Indian#3  |    452.848   8.787534    51.53   0.000     435.6248    470.0713
+ 1. Asian/Indian#4  |    475.979   10.35567    45.96   0.000     455.6822    496.2757
+ 1. Asian/Indian#5  |   491.3045   6.140397    80.01   0.000     479.2696    503.3395
+ 1. Asian/Indian#6  |   473.4662   15.45938    30.63   0.000     443.1664     503.766
+     2. Coloured#1  |    482.323   32.84161    14.69   0.000     417.9547    546.6914
+     2. Coloured#2  |   490.8387   5.759929    85.22   0.000     479.5495     502.128
+     2. Coloured#3  |   491.0059   5.421218    90.57   0.000     480.3805    501.6313
+     2. Coloured#4  |   467.7753   5.890283    79.41   0.000     456.2306    479.3201
+     2. Coloured#5  |   487.4621   11.75025    41.49   0.000     464.4321    510.4922
+     2. Coloured#6  |   472.0955   7.570726    62.36   0.000     457.2571    486.9338
+        3. White#1  |   479.0739   19.99436    23.96   0.000     439.8857    518.2621
+        3. White#2  |    488.947   4.402715   111.06   0.000     480.3179    497.5762
+        3. White#3  |   482.7557   8.355548    57.78   0.000     466.3792    499.1323
+        3. White#4  |   492.1116   3.120562   157.70   0.000     485.9954    498.2278
+        3. White#5  |   482.9041   7.168032    67.37   0.000      468.855    496.9532
+        3. White#6  |   494.1578   2.594668   190.45   0.000     489.0723    499.2432
+-------------------------------------------------------------------------------------
+
+. 
+.         * Test whether the margins for race differs between two waves under Weibull 
+.         * Race = 0 (Black) [W]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 0.race#`w1'.wave == 0.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+
+           chi2(  1) =    0.29
+         Prob > chi2 =    0.5915
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8773
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    1.37
+         Prob > chi2 =    0.2418
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.33
+         Prob > chi2 =    0.5685
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7802
+
+ ( 1)  0bn.race#2.wave - 0bn.race#3.wave = 0
+
+           chi2(  1) =    0.21
+         Prob > chi2 =    0.6492
+
+ ( 1)  0bn.race#2.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    3.09
+         Prob > chi2 =    0.0790
+
+ ( 1)  0bn.race#2.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9342
+
+ ( 1)  0bn.race#2.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7176
+
+ ( 1)  0bn.race#3.wave - 0bn.race#4.wave = 0
+
+           chi2(  1) =    2.51
+         Prob > chi2 =    0.1132
+
+ ( 1)  0bn.race#3.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    0.20
+         Prob > chi2 =    0.6558
+
+ ( 1)  0bn.race#3.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8802
+
+ ( 1)  0bn.race#4.wave - 0bn.race#5.wave = 0
+
+           chi2(  1) =    1.61
+         Prob > chi2 =    0.2045
+
+ ( 1)  0bn.race#4.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    2.83
+         Prob > chi2 =    0.0924
+
+ ( 1)  0bn.race#5.wave - 0bn.race#6.wave = 0
+
+           chi2(  1) =    0.13
+         Prob > chi2 =    0.7153
+
+.         * Race = 1 (Asian/Indian) [W]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 1.race#`w1'.wave == 1.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9819
+
+ ( 1)  1.race#1bn.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    0.42
+         Prob > chi2 =    0.5183
+
+ ( 1)  1.race#1bn.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9817
+
+ ( 1)  1.race#1bn.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    0.18
+         Prob > chi2 =    0.6731
+
+ ( 1)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8944
+
+ ( 1)  1.race#2.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    2.67
+         Prob > chi2 =    0.1021
+
+ ( 1)  1.race#2.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9172
+
+ ( 1)  1.race#2.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    1.01
+         Prob > chi2 =    0.3140
+
+ ( 1)  1.race#2.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.05
+         Prob > chi2 =    0.8296
+
+ ( 1)  1.race#3.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    3.00
+         Prob > chi2 =    0.0831
+
+ ( 1)  1.race#3.wave - 1.race#5.wave = 0
+
+           chi2(  1) =   12.97
+         Prob > chi2 =    0.0003
+
+ ( 1)  1.race#3.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    1.17
+         Prob > chi2 =    0.2791
+
+ ( 1)  1.race#4.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    1.72
+         Prob > chi2 =    0.1901
+
+ ( 1)  1.race#4.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8940
+
+ ( 1)  1.race#5.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    1.21
+         Prob > chi2 =    0.2720
+
+.         * Race = 2 (Coloured) [W]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 2.race#`w1'.wave == 2.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    0.07
+         Prob > chi2 =    0.7939
+
+ ( 1)  2.race#1bn.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.07
+         Prob > chi2 =    0.7870
+
+ ( 1)  2.race#1bn.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.17
+         Prob > chi2 =    0.6825
+
+ ( 1)  2.race#1bn.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8808
+
+ ( 1)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.09
+         Prob > chi2 =    0.7636
+
+ ( 1)  2.race#2.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9801
+
+ ( 1)  2.race#2.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    7.12
+         Prob > chi2 =    0.0076
+
+ ( 1)  2.race#2.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.08
+         Prob > chi2 =    0.7836
+
+ ( 1)  2.race#2.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    4.19
+         Prob > chi2 =    0.0406
+
+ ( 1)  2.race#3.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    7.07
+         Prob > chi2 =    0.0078
+
+ ( 1)  2.race#3.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.09
+         Prob > chi2 =    0.7631
+
+ ( 1)  2.race#3.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    4.62
+         Prob > chi2 =    0.0317
+
+ ( 1)  2.race#4.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    2.16
+         Prob > chi2 =    0.1419
+
+ ( 1)  2.race#4.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.20
+         Prob > chi2 =    0.6512
+
+ ( 1)  2.race#5.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    1.31
+         Prob > chi2 =    0.2531
+
+.         * Race = 3 (White) [W]
+.         forvalues w1 = 1/5 {
+  2.                 local w2start = `w1' + 1
+  3.                 forvalues w2 = `w2start'/6 {
+  4.                         test 3.race#`w1'.wave == 3.race#`w2'.wave
+  5.                         }
+  6.                 }
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.28
+         Prob > chi2 =    0.5984
+
+ ( 1)  3.race#1bn.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.03
+         Prob > chi2 =    0.8556
+
+ ( 1)  3.race#1bn.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.43
+         Prob > chi2 =    0.5134
+
+ ( 1)  3.race#1bn.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.03
+         Prob > chi2 =    0.8712
+
+ ( 1)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.61
+         Prob > chi2 =    0.4358
+
+ ( 1)  3.race#2.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    0.47
+         Prob > chi2 =    0.4940
+
+ ( 1)  3.race#2.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    0.37
+         Prob > chi2 =    0.5403
+
+ ( 1)  3.race#2.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.46
+         Prob > chi2 =    0.5000
+
+ ( 1)  3.race#2.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    1.25
+         Prob > chi2 =    0.2636
+
+ ( 1)  3.race#3.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    1.03
+         Prob > chi2 =    0.3098
+
+ ( 1)  3.race#3.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9888
+
+ ( 1)  3.race#3.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    1.82
+         Prob > chi2 =    0.1773
+
+ ( 1)  3.race#4.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    1.27
+         Prob > chi2 =    0.2597
+
+ ( 1)  3.race#4.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    0.27
+         Prob > chi2 =    0.6059
+
+ ( 1)  3.race#5.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    2.26
+         Prob > chi2 =    0.1327
+
+. 
+.         * Joint test: is each race group's margin stable across all six waves? [W]
+.         forvalues r = 0/3 {
+  2.                 di as text _n "Race `r': joint test of equality across all six waves
+>  [W]"
+  3.                 test (`r'.race#1.wave == `r'.race#2.wave) ///
+>                          (`r'.race#1.wave == `r'.race#3.wave) ///
+>                          (`r'.race#1.wave == `r'.race#4.wave) ///
+>                          (`r'.race#1.wave == `r'.race#5.wave) ///
+>                          (`r'.race#1.wave == `r'.race#6.wave)
+  4.                 }
+
+Race 0: joint test of equality across all six waves [W]
+
+ ( 1)  0bn.race#1bn.wave - 0bn.race#2.wave = 0
+ ( 2)  0bn.race#1bn.wave - 0bn.race#3.wave = 0
+ ( 3)  0bn.race#1bn.wave - 0bn.race#4.wave = 0
+ ( 4)  0bn.race#1bn.wave - 0bn.race#5.wave = 0
+ ( 5)  0bn.race#1bn.wave - 0bn.race#6.wave = 0
+
+           chi2(  5) =    8.85
+         Prob > chi2 =    0.1153
+
+Race 1: joint test of equality across all six waves [W]
+
+ ( 1)  1.race#1bn.wave - 1.race#2.wave = 0
+ ( 2)  1.race#1bn.wave - 1.race#3.wave = 0
+ ( 3)  1.race#1bn.wave - 1.race#4.wave = 0
+ ( 4)  1.race#1bn.wave - 1.race#5.wave = 0
+ ( 5)  1.race#1bn.wave - 1.race#6.wave = 0
+
+           chi2(  5) =   13.96
+         Prob > chi2 =    0.0158
+
+Race 2: joint test of equality across all six waves [W]
+
+ ( 1)  2.race#1bn.wave - 2.race#2.wave = 0
+ ( 2)  2.race#1bn.wave - 2.race#3.wave = 0
+ ( 3)  2.race#1bn.wave - 2.race#4.wave = 0
+ ( 4)  2.race#1bn.wave - 2.race#5.wave = 0
+ ( 5)  2.race#1bn.wave - 2.race#6.wave = 0
+
+           chi2(  5) =   11.92
+         Prob > chi2 =    0.0359
+
+Race 3: joint test of equality across all six waves [W]
+
+ ( 1)  3.race#1bn.wave - 3.race#2.wave = 0
+ ( 2)  3.race#1bn.wave - 3.race#3.wave = 0
+ ( 3)  3.race#1bn.wave - 3.race#4.wave = 0
+ ( 4)  3.race#1bn.wave - 3.race#5.wave = 0
+ ( 5)  3.race#1bn.wave - 3.race#6.wave = 0
+
+           chi2(  5) =    6.12
+         Prob > chi2 =    0.2948
+
+. 
+.         * Test whether the margins differ between race groups within each wave under We
+> ibull
+.         forvalues w = 1/6 {
+  2.                 * Joint test: all four race groups equal in wave `w' [Weibull]
+.                 di as text _n "Wave `w': joint test of equality across race groups [Wei
+> bull]"
+  3.                 test (0.race#`w'.wave == 1.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 2.race#`w'.wave) ///
+>                          (0.race#`w'.wave == 3.race#`w'.wave)
+  4. 
+.                 * Pairwise tests between race groups in wave `w' [Weibull]
+.                 forvalues r1 = 0/2 {
+  5.                         local r2start = `r1' + 1
+  6.                         forvalues r2 = `r2start'/3 {
+  7.                                 test `r1'.race#`w'.wave == `r2'.race#`w'.wave
+  8.                                 }
+  9.                         }
+ 10.                 }
+
+Wave 1: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+ ( 2)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+ ( 3)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  3) =    5.79
+         Prob > chi2 =    0.1223
+
+ ( 1)  0bn.race#1bn.wave - 1.race#1bn.wave = 0
+
+           chi2(  1) =    0.20
+         Prob > chi2 =    0.6542
+
+ ( 1)  0bn.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    0.31
+         Prob > chi2 =    0.5768
+
+ ( 1)  0bn.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    4.81
+         Prob > chi2 =    0.0283
+
+ ( 1)  1.race#1bn.wave - 2.race#1bn.wave = 0
+
+           chi2(  1) =    0.35
+         Prob > chi2 =    0.5569
+
+ ( 1)  1.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9666
+
+ ( 1)  2.race#1bn.wave - 3.race#1bn.wave = 0
+
+           chi2(  1) =    0.00
+         Prob > chi2 =    0.9501
+
+Wave 2: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+ ( 2)  0bn.race#2.wave - 2.race#2.wave = 0
+ ( 3)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  3) =   10.06
+         Prob > chi2 =    0.0181
+
+ ( 1)  0bn.race#2.wave - 1.race#2.wave = 0
+
+           chi2(  1) =    0.81
+         Prob > chi2 =    0.3673
+
+ ( 1)  0bn.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    7.02
+         Prob > chi2 =    0.0081
+
+ ( 1)  0bn.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    9.09
+         Prob > chi2 =    0.0026
+
+ ( 1)  1.race#2.wave - 2.race#2.wave = 0
+
+           chi2(  1) =    0.94
+         Prob > chi2 =    0.3311
+
+ ( 1)  1.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.76
+         Prob > chi2 =    0.3836
+
+ ( 1)  2.race#2.wave - 3.race#2.wave = 0
+
+           chi2(  1) =    0.09
+         Prob > chi2 =    0.7680
+
+Wave 3: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+ ( 2)  0bn.race#3.wave - 2.race#3.wave = 0
+ ( 3)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  3) =   22.88
+         Prob > chi2 =    0.0000
+
+ ( 1)  0bn.race#3.wave - 1.race#3.wave = 0
+
+           chi2(  1) =    0.02
+         Prob > chi2 =    0.8764
+
+ ( 1)  0bn.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =    5.68
+         Prob > chi2 =    0.0172
+
+ ( 1)  0bn.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    2.50
+         Prob > chi2 =    0.1141
+
+ ( 1)  1.race#3.wave - 2.race#3.wave = 0
+
+           chi2(  1) =   15.02
+         Prob > chi2 =    0.0001
+
+ ( 1)  1.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    7.80
+         Prob > chi2 =    0.0052
+
+ ( 1)  2.race#3.wave - 3.race#3.wave = 0
+
+           chi2(  1) =    1.04
+         Prob > chi2 =    0.3068
+
+Wave 4: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+ ( 2)  0bn.race#4.wave - 2.race#4.wave = 0
+ ( 3)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  3) =   22.02
+         Prob > chi2 =    0.0001
+
+ ( 1)  0bn.race#4.wave - 1.race#4.wave = 0
+
+           chi2(  1) =    0.23
+         Prob > chi2 =    0.6342
+
+ ( 1)  0bn.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    3.58
+         Prob > chi2 =    0.0586
+
+ ( 1)  0bn.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    4.85
+         Prob > chi2 =    0.0277
+
+ ( 1)  1.race#4.wave - 2.race#4.wave = 0
+
+           chi2(  1) =    0.58
+         Prob > chi2 =    0.4461
+
+ ( 1)  1.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =    2.89
+         Prob > chi2 =    0.0893
+
+ ( 1)  2.race#4.wave - 3.race#4.wave = 0
+
+           chi2(  1) =   18.37
+         Prob > chi2 =    0.0000
+
+Wave 5: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+ ( 2)  0bn.race#5.wave - 2.race#5.wave = 0
+ ( 3)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  3) =    4.43
+         Prob > chi2 =    0.2187
+
+ ( 1)  0bn.race#5.wave - 1.race#5.wave = 0
+
+           chi2(  1) =    3.03
+         Prob > chi2 =    0.0818
+
+ ( 1)  0bn.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    1.39
+         Prob > chi2 =    0.2382
+
+ ( 1)  0bn.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    1.22
+         Prob > chi2 =    0.2687
+
+ ( 1)  1.race#5.wave - 2.race#5.wave = 0
+
+           chi2(  1) =    0.16
+         Prob > chi2 =    0.6894
+
+ ( 1)  1.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    1.50
+         Prob > chi2 =    0.2214
+
+ ( 1)  2.race#5.wave - 3.race#5.wave = 0
+
+           chi2(  1) =    0.19
+         Prob > chi2 =    0.6670
+
+Wave 6: joint test of equality across race groups [Weibull]
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+ ( 2)  0bn.race#6.wave - 2.race#6.wave = 0
+ ( 3)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  3) =   19.30
+         Prob > chi2 =    0.0002
+
+ ( 1)  0bn.race#6.wave - 1.race#6.wave = 0
+
+           chi2(  1) =    0.58
+         Prob > chi2 =    0.4462
+
+ ( 1)  0bn.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    1.08
+         Prob > chi2 =    0.2998
+
+ ( 1)  0bn.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    8.96
+         Prob > chi2 =    0.0028
+
+ ( 1)  1.race#6.wave - 2.race#6.wave = 0
+
+           chi2(  1) =    0.01
+         Prob > chi2 =    0.9387
+
+ ( 1)  1.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =    1.61
+         Prob > chi2 =    0.2043
+
+ ( 1)  2.race#6.wave - 3.race#6.wave = 0
+
+           chi2(  1) =   10.73
+         Prob > chi2 =    0.0011
+
+. 
+. *********************************************************************
+. 
+. log close 
+      name:  <unnamed>
+       log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_3_MarginsRace.txt
+  log type:  text
+ closed on:  30 Dec 2026, 15:32:56
+-----------------------------------------------------------------------------------------

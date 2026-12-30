@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_4_Mixture.txt
   log type:  text
- opened on:  29 Dec 2026, 19:20:45
+ opened on:  30 Dec 2026, 15:32:56
 
 . 
 . set more off
@@ -1278,5 +1278,5 @@ Over:       wave
       name:  <unnamed>
        log:  /Volumes/RinellePhD/TimePreferences/logfiles/Log_Time_4_Mixture.txt
   log type:  text
- closed on:  29 Dec 2026, 20:08:06
+ closed on:  30 Dec 2026, 16:15:03
 -----------------------------------------------------------------------------------------
