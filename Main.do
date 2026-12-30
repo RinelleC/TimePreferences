@@ -1,6 +1,6 @@
 *****************************************************************************
 * This is the main do file to analyse Time Preferences in South Africa      *
-* It relies on two MLfunctions files and three do-files.                    *
+* It relies on two MLfunctions files and six do-files.                    *
 *                                                                           *
 * Date first generated:             28 August 2025                          *
 * Created by:                       Rinelle Chetty                          * 
@@ -51,8 +51,8 @@ global doCLEAN			"y"
 
 * Globals for estimations and margins 
 global doTIMEANALYSIS	"y"
-global doMARGINS		"y"
-global doMARGINSRACE	"y"					// takes very long
+global doMARGINS		"n"
+global doMARGINSRACE	"n"			// takes 8 hours to run with both margins
 global doTIMEMIXTURE	"y"
 
 * Global for figures
