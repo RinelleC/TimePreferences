@@ -336,6 +336,7 @@ test [deltaE]_cons = [deltaH]_cons
    The fit is started from the stored mixture, matched by coefficient name. */
 
 estimates restore mEH
+nlcom (rateE: ln(1 + [deltaE]_b[_cons]))
 matrix b0 = e(b)
 
 ml model lf ml_rdu_discount_mixed (r: choice $riskvars $timevars = $demog)      ///
